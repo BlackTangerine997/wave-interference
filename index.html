@@ -6,15 +6,15 @@
 <title>波的干涉与叠加 · 交互实验室与闯关题库</title>
 <style>
 :root{
-  --bg:#070d1a;--panel:#0f1a2e;--panel2:#15233f;--line:#1e2d49;--line2:#2b3e62;
-  --text:#e7eef9;--muted:#8da1c1;--dim:#62779a;
-  --cyan:#3fe0ee;--coral:#ff8a65;--gold:#ffd166;--green:#4ade80;--red:#fb7185;
+  --bg:#121b2b;--panel:#192336;--panel2:#1f2b40;--line:#283449;--line2:#36455e;
+  --text:#dde4ee;--muted:#98a5ba;--dim:#6c7a93;
+  --cyan:#63c5cf;--coral:#e3967d;--gold:#e6c477;--green:#73c79a;--red:#e08a96;
   --r:16px;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
-  background:radial-gradient(1100px 560px at 75% -12%,#14284f 0%,transparent 62%),var(--bg);
+  background:radial-gradient(1100px 560px at 75% -12%,#1d2d48 0%,transparent 62%),var(--bg);
   color:var(--text);min-height:100vh;
   font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   font-variant-numeric:tabular-nums;
@@ -22,10 +22,10 @@ body{
 sub{font-size:.72em}
 button{font:inherit}
 button,summary,.sw,input[type=range],footer a{min-height:40px;scroll-margin-block:110px 72px}
-.top{position:sticky;top:0;z-index:20;background:rgba(7,13,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(18,27,43,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1420px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#123a55,#3a1f2a);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2)}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1f3a4c,#3a2a31);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2)}
 .brand h1{margin:0;font-size:18px;letter-spacing:.5px}
 .brand p{margin:0;color:var(--muted);font-size:12.5px}
 .tabs{margin-left:auto;display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
@@ -57,11 +57,11 @@ details:not([open])>.card-h{margin-bottom:-7px}
 .stage.compact .hint{position:static;border:none;border-radius:0;text-align:center}
 #quick{display:none}
 .compact #quick{display:flex;gap:2px 12px;flex-wrap:wrap;justify-content:center;padding:6px;font-size:13px}
-#field{display:block;width:100%;aspect-ratio:16/10;border-radius:var(--r) var(--r) 0 0;cursor:crosshair;touch-action:none;background:#0a1222}
-.hint{position:absolute;left:14px;top:12px;font-size:12.5px;color:#c9d6ee;background:rgba(7,13,26,.62);border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:999px;pointer-events:none}
+#field{display:block;width:100%;aspect-ratio:16/10;border-radius:var(--r) var(--r) 0 0;cursor:crosshair;touch-action:none;background:#141d2d}
+.hint{position:absolute;left:14px;top:12px;font-size:12.5px;color:#c3cddd;background:rgba(18,27,43,.62);border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:999px;pointer-events:none}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 .cbar{display:flex;align-items:center;gap:8px}
-.cbar i{display:block;width:150px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e8624a,#5a2c2c 30%,#0a1222 50%,#1b6b78 70%,#3fe0ee 90%,#d8fbff)}
+.cbar i{display:block;width:150px;height:10px;border-radius:5px;background:linear-gradient(90deg,#cf7e66,#55393a 30%,#141d2d 50%,#2f6670 70%,#63c5cf 90%,#e6f4f5)}
 .lg-line{display:inline-flex;align-items:center;gap:6px}
 .lg-line svg{display:block}
 .legend-copy{margin-left:auto}
@@ -71,44 +71,44 @@ details:not([open])>.card-h{margin-bottom:-7px}
 .ctl{margin:8px 0}
 .ctl-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13.5px;color:var(--muted)}
 .ctl-h b{color:var(--text);font-weight:600;white-space:nowrap}
-input[type=range]{display:block;width:100%;accent-color:#3fe0ee;margin:0;cursor:pointer}
-.lam{display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px;margin:6px 0 4px;border-radius:12px;background:rgba(63,224,238,.07);border:1px solid rgba(63,224,238,.18)}
+input[type=range]{display:block;width:100%;accent-color:#63c5cf;margin:0;cursor:pointer}
+.lam{display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px;margin:6px 0 4px;border-radius:12px;background:rgba(99,197,207,.07);border:1px solid rgba(99,197,207,.18)}
 .lam span{color:var(--muted);font-size:13px}
 .lam b{font-size:20px;color:var(--cyan)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:7px 13px;border-radius:10px;cursor:pointer;font-size:13.5px;transition:.15s}
-.btn:hover{border-color:#41598a;background:#1a2b4d}
-.btn.on{border-color:rgba(63,224,238,.6);background:rgba(63,224,238,.12);color:var(--cyan)}
-.btn.primary{background:linear-gradient(180deg,#2bc4d2,#1a9aab);border-color:transparent;color:#03141a;font-weight:700}
+.btn:hover{border-color:#4a5c7d;background:#26334b}
+.btn.on{border-color:rgba(99,197,207,.6);background:rgba(99,197,207,.12);color:var(--cyan)}
+.btn.primary{background:linear-gradient(180deg,#58b9c3,#3f98a3);border-color:transparent;color:#03141a;font-weight:700}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn.danger{color:#fecdd3;border-color:#5b2b3a;background:#2a1520}
+.btn.danger{color:#ecc9ce;border-color:#5a3a45;background:#2c1f26}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .sw{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none}
 .sw{position:relative;gap:8px}
 .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .sw input:focus-visible+i{outline:2px solid var(--cyan);outline-offset:3px}
-.sw i{width:38px;height:22px;border-radius:11px;background:#24345a;position:relative;transition:.2s;flex:none}
-.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#9fb1cf;transition:.2s}
-.sw input:checked+i{background:#1b8f9c}
-.sw input:checked+i::after{left:19px;background:#eafcff}
+.sw i{width:38px;height:22px;border-radius:11px;background:#2d3a52;position:relative;transition:.2s;flex:none}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#a3afc3;transition:.2s}
+.sw input:checked+i{background:#3d8c96}
+.sw input:checked+i::after{left:19px;background:#eef6f7}
 .sep{height:1px;background:var(--line);margin:12px 0}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:#1c2a46;color:var(--muted);white-space:nowrap}
-.pill.strong{background:rgba(63,224,238,.15);color:var(--cyan)}
-.pill.weak{background:rgba(255,138,101,.15);color:var(--coral)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:#243046;color:var(--muted);white-space:nowrap}
+.pill.strong{background:rgba(99,197,207,.15);color:var(--cyan)}
+.pill.weak{background:rgba(227,150,125,.15);color:var(--coral)}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:5px 12px;font-size:13.5px}
 .kv span{color:var(--muted)}
 .kv b{text-align:right;font-weight:600}
 .law{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;transition:.2s;background:rgba(255,255,255,.015)}
 .law .t{font-size:12.5px;color:var(--muted)}
 .law .f{font-size:15px;font-weight:600;margin-top:2px}
-.law.s.hit{border-color:rgba(63,224,238,.55);background:rgba(63,224,238,.08);box-shadow:0 0 0 3px rgba(63,224,238,.06)}
-.law.w.hit{border-color:rgba(255,138,101,.55);background:rgba(255,138,101,.08);box-shadow:0 0 0 3px rgba(255,138,101,.06)}
+.law.s.hit{border-color:rgba(99,197,207,.55);background:rgba(99,197,207,.08);box-shadow:0 0 0 3px rgba(99,197,207,.06)}
+.law.w.hit{border-color:rgba(227,150,125,.55);background:rgba(227,150,125,.08);box-shadow:0 0 0 3px rgba(227,150,125,.06)}
 .law.s .f{color:var(--cyan)} .law.w .f{color:var(--coral)}
 .facts{margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .facts li{padding:3px 0 3px 16px;position:relative}
 .facts li::before{content:"";position:absolute;left:3px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--dim)}
 .facts b{color:var(--text);font-weight:600}
-.warn{margin-top:10px;font-size:12.8px;color:#f6dca0;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.2);border-radius:10px;padding:8px 10px}
+.warn{margin-top:10px;font-size:12.8px;color:#eadbb2;background:rgba(230,196,119,.07);border:1px solid rgba(230,196,119,.2);border-radius:10px;padding:8px 10px}
 /* ---------- Quiz ---------- */
 .qtop{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:18px 22px}
 .rules,#storageNote{flex-basis:100%;margin:0}
@@ -118,8 +118,8 @@ input[type=range]{display:block;width:100%;accent-color:#3fe0ee;margin:0;cursor:
 .qprog{flex:1;min-width:260px}
 .qprog .big{font-size:22px;font-weight:700}
 .qprog .big em{font-style:normal;color:var(--cyan)}
-.bar{height:10px;border-radius:5px;background:#1a2742;overflow:hidden;margin:8px 0 6px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fb5c4,#3fe0ee);border-radius:5px;transition:width .5s}
+.bar{height:10px;border-radius:5px;background:#232e43;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4aa9b4,#63c5cf);border-radius:5px;transition:width .5s}
 .stats{display:flex;gap:16px;font-size:12.8px;color:var(--muted)}
 .stats b{color:var(--text)}
 .dotc{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
@@ -127,11 +127,11 @@ input[type=range]{display:block;width:100%;accent-color:#3fe0ee;margin:0;cursor:
 .q{padding:18px 20px}
 .q-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
 .qno{font-weight:700;font-size:15px;margin-right:4px}
-.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:#18284a;color:#a9bbdb}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:#232f47;color:#a9b5c9}
 .lv{font-size:12px;padding:2px 9px;border-radius:999px}
-.lv.l1{background:rgba(74,222,128,.12);color:#86efac}
-.lv.l2{background:rgba(255,209,102,.12);color:#fde68a}
-.lv.l3{background:rgba(251,113,133,.12);color:#fda4af}
+.lv.l1{background:rgba(115,199,154,.12);color:#9fd8b6}
+.lv.l2{background:rgba(230,196,119,.12);color:#eedba0}
+.lv.l3{background:rgba(224,138,150,.12);color:#e8aab3}
 .qst{margin-left:auto;font-size:12.5px;color:var(--muted)}
 .qst.redo{color:var(--coral)} .qst.ok{color:var(--green)}
 .qbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;align-items:start}
@@ -144,54 +144,106 @@ input[type=range]{display:block;width:100%;accent-color:#3fe0ee;margin:0;cursor:
 .stem{font-size:15.5px;line-height:1.85}
 .opts{display:grid;gap:8px;margin-top:14px}
 .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--text);cursor:pointer;transition:.12s;line-height:1.6}
-.opt:hover:not(:disabled){border-color:#4a6496;background:rgba(255,255,255,.04)}
-.opt .k{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#1b2a49;color:#b8c7e3;margin-top:1px}
-.opt.sel{border-color:rgba(63,224,238,.7);background:rgba(63,224,238,.08)}
-.opt.sel .k{background:#1b8f9c;color:#eafcff}
-.opt.right{border-color:rgba(74,222,128,.75);background:rgba(74,222,128,.09)}
-.opt.right .k{background:#16a34a;color:#fff}
-.opt.wrong{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.09)}
-.opt.wrong .k{background:#be123c;color:#fff}
+.opt:hover:not(:disabled){border-color:#52627f;background:rgba(255,255,255,.04)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#25314a;color:#b6c1d3;margin-top:1px}
+.opt.sel{border-color:rgba(99,197,207,.7);background:rgba(99,197,207,.08)}
+.opt.sel .k{background:#3d8c96;color:#eef6f7}
+.opt.right{border-color:rgba(115,199,154,.75);background:rgba(115,199,154,.09)}
+.opt.right .k{background:#3f9e6c;color:#fff}
+.opt.wrong{border-color:rgba(224,138,150,.75);background:rgba(224,138,150,.09)}
+.opt.wrong .k{background:#b0475a;color:#fff}
 .opt:disabled{cursor:default}
 .qact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 .fb{font-size:14px;font-weight:600}
 .fb.ok{color:var(--green)} .fb.bad{color:var(--red)} .fb.peek{color:var(--gold)}
 .exp{margin-top:14px;border-top:1px dashed var(--line2);padding-top:12px}
-.exp h4{margin:0 0 6px;font-size:14px;color:#c9d6ee}
+.exp h4{margin:0 0 6px;font-size:14px;color:#c3cddd}
 .exp ol{margin:0;padding-left:22px}
 .exp li{margin:4px 0}
 .ans{font-size:14px;margin-bottom:8px}
 .ans b{color:var(--green)}
-.formula{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(63,224,238,.06);border:1px solid rgba(63,224,238,.2);font-size:14px}
+.formula{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(99,197,207,.06);border:1px solid rgba(99,197,207,.2);font-size:14px}
+.plain{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.035);border-left:3px solid var(--gold);font-size:14.5px;line-height:1.8}
+.plain span{display:block;color:var(--gold);font-weight:700;font-size:13px;margin-bottom:2px}
+.tip{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(230,196,119,.06);border:1px solid rgba(230,196,119,.25);font-size:14px;line-height:1.85}
+.tip span{display:block;color:var(--gold);font-weight:700;margin-bottom:2px}
+.tip b{color:#f0dcae}
 .formula span{color:var(--cyan);font-weight:700;margin-right:6px}
 .done{padding:40px 24px;text-align:center}
 .done h2{margin:0 0 6px}
-.qsvg{display:block;width:100%;height:auto;background:#0c1629;border:1px solid var(--line);border-radius:12px}
-.qsvg .t{fill:#d6e1f3;font-size:13px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:#0c1629;stroke-width:3.5px;stroke-linejoin:round}
-.qsvg .sm{font-size:12.2px;fill:#9fb1cf}
+.qsvg{display:block;width:100%;height:auto;background:#16202f;border:1px solid var(--line);border-radius:12px}
+.qsvg .t{fill:#d0d9e6;font-size:13px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:#16202f;stroke-width:3.5px;stroke-linejoin:round}
+.qsvg .sm{font-size:12.2px;fill:#a3afc3}
 .qsvg .tick{stroke-width:4.5px}
-.qsvg .key{fill:#0c1629;stroke:#2b3e62;stroke-width:1}
+.qsvg .key{fill:#16202f;stroke:#36455e;stroke-width:1}
 .qsvg .b{font-weight:700}
 .qsvg .it{font-style:italic;font-weight:700;font-family:"Times New Roman","Microsoft YaHei",serif;font-size:15px}
-.qsvg .lab{fill:#ffe7a8;font-size:12.5px}
+.qsvg .lab{fill:#f0dcae;font-size:12.5px}
 .qsvg .cy{fill:var(--cyan)} .qsvg .co{fill:var(--coral)} .qsvg .go{fill:var(--gold)}
-.qsvg .crest{fill:none;stroke:#3fe0ee;stroke-width:1.3;opacity:.85}
-.qsvg .trough{fill:none;stroke:#ff8a65;stroke-width:1.3;stroke-dasharray:5 4;opacity:.85}
-.qsvg .ax{stroke:#8094b6;stroke-width:1.3;fill:none}
-.qsvg .grid{stroke:#1d2b46;stroke-width:1}
-.qsvg .guide{stroke:#3a4d72;stroke-width:1;stroke-dasharray:3 4;fill:none}
-.qsvg .ln{stroke:#c9d6ee;stroke-width:1.4;fill:none}
-.qsvg .lnc{stroke:#3fe0ee;stroke-width:1.6;fill:none}
-.qsvg .lnr{stroke:#ff8a65;stroke-width:1.6;fill:none}
-.qsvg .dash{stroke:#8ea2c4;stroke-width:1.2;stroke-dasharray:6 5;fill:none}
-.qsvg .w1{stroke:#3fe0ee;stroke-width:2.2;fill:none}
-.qsvg .w2{stroke:#ff8a65;stroke-width:2.2;fill:none}
-.qsvg .w3{stroke:#ffd166;stroke-width:2.6;fill:none}
-.qsvg .rope{stroke:#c9d6ee;stroke-width:2.4;fill:none;stroke-linecap:round}
-.qsvg .src{fill:#ffd166}
-.qsvg .srcring{fill:none;stroke:#ffd166;stroke-width:1.4;opacity:.45}
-.qsvg .pt{fill:#ffffff;stroke:#0c1629;stroke-width:1.5}
-.qsvg .spk{fill:#22355b;stroke:#8fb0e0;stroke-width:1.4}
+.qsvg .crest{fill:none;stroke:#63c5cf;stroke-width:1.3;opacity:.85}
+.qsvg .trough{fill:none;stroke:#e3967d;stroke-width:1.3;stroke-dasharray:5 4;opacity:.85}
+.qsvg .ax{stroke:#8a97ad;stroke-width:1.3;fill:none}
+.qsvg .grid{stroke:#253147;stroke-width:1}
+.qsvg .guide{stroke:#425270;stroke-width:1;stroke-dasharray:3 4;fill:none}
+.qsvg .ln{stroke:#c3cddd;stroke-width:1.4;fill:none}
+.qsvg .lnc{stroke:#63c5cf;stroke-width:1.6;fill:none}
+.qsvg .lnr{stroke:#e3967d;stroke-width:1.6;fill:none}
+.qsvg .dash{stroke:#95a2b8;stroke-width:1.2;stroke-dasharray:6 5;fill:none}
+.qsvg .w1{stroke:#63c5cf;stroke-width:2.2;fill:none}
+.qsvg .w2{stroke:#e3967d;stroke-width:2.2;fill:none}
+.qsvg .w3{stroke:#e6c477;stroke-width:2.6;fill:none}
+.qsvg .rope{stroke:#c3cddd;stroke-width:2.4;fill:none;stroke-linecap:round}
+.qsvg .src{fill:#e6c477}
+.qsvg .srcring{fill:none;stroke:#e6c477;stroke-width:1.4;opacity:.45}
+.qsvg .pt{fill:#ffffff;stroke:#16202f;stroke-width:1.5}
+.qsvg .hyp{fill:none;stroke:#eef2f7;stroke-width:1.6;opacity:.9}
+.qsvg .hypw{fill:none;stroke:#e6c477;stroke-width:1.5;stroke-dasharray:6 5}
+.qsvg .lgbox{fill:#16202f;stroke:#36455e;stroke-width:1}
+.qsvg .spk{fill:#2b3a55;stroke:#93a8c6;stroke-width:1.4}
+/* ---------- 课程讲解 ---------- */
+.lesson{margin-bottom:18px;padding:0}
+.lesson-h{padding:14px 18px;gap:14px}
+.lesson-ico{font-size:26px;line-height:1}
+.lesson-tt{display:flex;flex-direction:column;flex:1;min-width:0}
+.lesson-tt b{font-size:16.5px}
+.lesson-tt small{color:var(--muted);font-size:12.8px;line-height:1.6}
+.lesson[open] .lesson-h{border-bottom:1px solid var(--line)}
+.lesson-body{padding:10px 18px 18px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.lesson-nav button{border:1px solid var(--line2);background:var(--panel2);color:var(--muted);border-radius:999px;padding:4px 12px;font-size:12.8px;cursor:pointer;min-height:32px}
+.lesson-nav button:hover{color:var(--text);border-color:#4a5c7d}
+.sec{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:rgba(255,255,255,.015)}
+.sec>summary{padding:10px 14px;font-weight:700;font-size:15px}
+.sec>summary .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(99,197,207,.14);color:var(--cyan);font-size:13px;flex:none}
+.sec>summary .sub{color:var(--muted);font-weight:400;font-size:12.8px;margin-left:auto;padding-right:6px}
+.sec-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;padding:4px 16px 16px;align-items:start}
+.sec-body p{margin:0 0 10px;line-height:1.9;font-size:15px}
+.sec-body .key{padding:10px 12px;border-radius:10px;background:rgba(99,197,207,.07);border:1px solid rgba(99,197,207,.22);margin:10px 0;font-size:14.5px;line-height:1.85}
+.sec-body .key b{color:var(--cyan)}
+.sec-body .warn2{padding:10px 12px;border-radius:10px;background:rgba(230,196,119,.07);border:1px solid rgba(230,196,119,.22);font-size:14px;line-height:1.85}
+.sec-body ul{margin:6px 0 10px;padding-left:20px;line-height:1.9}
+.myth{display:grid;gap:8px;margin:6px 0}
+.myth div{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid var(--line);font-size:14.5px;line-height:1.8}
+.myth s{color:#e08a96;text-decoration-thickness:1px}
+.myth em{font-style:normal;color:#73c79a}
+.try{margin-top:6px}
+.try::before{content:"▶ ";font-size:11px}
+@media (max-width:900px){.lesson-more{display:none}.sec-body{grid-template-columns:1fr}.sec>summary .sub{display:none}.lesson-tt small{font-size:12px}}
+/* ---------- 答对特效 ---------- */
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+@keyframes cardGlow{0%{box-shadow:0 0 0 0 rgba(115,199,154,.0),0 12px 32px rgba(0,0,0,.28)}25%{box-shadow:0 0 0 3px rgba(115,199,154,.75),0 0 38px rgba(115,199,154,.35)}100%{box-shadow:0 0 0 0 rgba(115,199,154,0),0 12px 32px rgba(0,0,0,.28)}}
+.q.win{animation:cardGlow 1.4s ease-out}
+@keyframes optPop{0%{transform:scale(1)}35%{transform:scale(1.035)}60%{transform:scale(.99)}100%{transform:scale(1)}}
+.opt.right.pop{animation:optPop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes checkIn{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+.opt.right.pop .k{animation:checkIn .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fbIn{0%{opacity:0;transform:translateY(6px) scale(.9)}100%{opacity:1;transform:none}}
+.fb.ok{animation:fbIn .35s ease-out;display:inline-flex;align-items:center;gap:8px}
+.streak{display:inline-block;padding:1px 9px;border-radius:999px;background:rgba(230,196,119,.15);color:var(--gold);font-size:12.5px}
+@keyframes barShine{0%{filter:brightness(1)}30%{filter:brightness(1.8)}100%{filter:brightness(1)}}
+.bar i.shine{animation:barShine 1s ease-out}
+.snd{min-width:40px}
+@media (prefers-reduced-motion:reduce){.q.win,.opt.right.pop,.opt.right.pop .k,.fb.ok,.bar i.shine{animation:none}}
 footer{max-width:1420px;margin:auto;padding:0 24px 40px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{display:inline-flex;align-items:center;color:var(--muted)}
 @media(max-width:720px){
@@ -219,7 +271,7 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
   .legend-copy span{display:block}
   .tools{display:grid;position:sticky;bottom:0;z-index:10;grid-template-columns:repeat(4,1fr);gap:6px;
     padding:7px 10px calc(7px + env(safe-area-inset-bottom));margin:12px -10px 0;
-    border-top:1px solid var(--line2);background:rgba(7,13,26,.94);backdrop-filter:blur(12px)}
+    border-top:1px solid var(--line2);background:rgba(18,27,43,.94);backdrop-filter:blur(12px)}
   .tools .btn{padding:6px 4px;font-weight:600}
   #wave{height:180px}
   .wave-card[open] summary{display:grid;grid-template-columns:1fr auto;row-gap:0;padding-block:5px}
@@ -255,17 +307,17 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8094b6"/></marker>
-    <marker id="ahc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fe0ee"/></marker>
-    <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a65"/></marker>
-    <marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97ad"/></marker>
+    <marker id="ahc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#63c5cf"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e3967d"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6c477"/></marker>
   </defs>
 </svg>
 
 <header class="top">
   <div class="top-in">
     <div class="brand">
-      <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3" fill="none" stroke="#3fe0ee" stroke-width="1.6"/><circle cx="8" cy="12" r="7" fill="none" stroke="#3fe0ee" stroke-width="1.2" opacity=".5"/><circle cx="16" cy="12" r="3" fill="none" stroke="#ff8a65" stroke-width="1.6"/><circle cx="16" cy="12" r="7" fill="none" stroke="#ff8a65" stroke-width="1.2" opacity=".5"/></svg></div>
+      <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3" fill="none" stroke="#63c5cf" stroke-width="1.6"/><circle cx="8" cy="12" r="7" fill="none" stroke="#63c5cf" stroke-width="1.2" opacity=".5"/><circle cx="16" cy="12" r="3" fill="none" stroke="#e3967d" stroke-width="1.6"/><circle cx="16" cy="12" r="7" fill="none" stroke="#e3967d" stroke-width="1.2" opacity=".5"/></svg></div>
       <div>
         <h1>波的干涉与叠加</h1>
         <p>人教版 · 选择性必修 第一册 · 第三章 机械波 · <span>第 4 节 波的干涉</span></p>
@@ -281,6 +333,13 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
 <main>
 <!-- ================= Tab 1 : Lab ================= -->
 <section class="view" id="v-lab">
+  <details class="card lesson" id="lesson">
+    <summary class="lesson-h">
+      <span class="lesson-ico">📖</span>
+      <span class="lesson-tt"><b>课程讲解：波的干涉</b><small>7 个小节 · 图文讲解 · 约 8 分钟<span class="lesson-more">　看不懂实验时先点开这里，每节都能一键在下面的实验室里试一试</span></small></span>
+    </summary>
+    <div class="lesson-body" id="lessonBody"></div>
+  </details>
   <div class="lab">
     <div class="stack">
       <div class="card stage">
@@ -290,7 +349,7 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
         <div class="legend">
           <span class="cbar">波谷<i></i>波峰</span>
           <span class="lg-line"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#fff" stroke-opacity=".85" stroke-width="2"/></svg>振动加强线</span>
-          <span class="lg-line"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#ffd166" stroke-width="2" stroke-dasharray="6 5"/></svg>振动减弱线</span>
+          <span class="lg-line"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#e6c477" stroke-width="2" stroke-dasharray="6 5"/></svg>振动减弱线</span>
           <span class="legend-copy">青色亮纹是此刻的波峰，橙色是波谷。<span>白实线上振动最强，黄虚线上几乎不动。</span></span>
         </div>
       </div>
@@ -377,6 +436,7 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
     <div class="row">
       <button class="btn primary" id="bNew">换一组题目</button>
       <button class="btn danger" id="bClear">重置全部做题记录</button>
+      <button class="btn snd" id="bSnd" title="答对音效开关">🔊 音效开</button>
     </div>
     <details class="rules note" open>
       <summary>规则说明</summary>
@@ -438,13 +498,13 @@ let wW = 0, wH = 0;
 // colour lookup table: trough (deep coral) -> background -> crest (cyan, highlight)
 const LUT = new Uint32Array(256);
 (function () {
-  const bg = [10, 18, 34], cy = [63, 224, 238], co = [226, 96, 70];
+  const bg = [20, 29, 45], cy = [99, 197, 207], co = [207, 128, 104];
   for (let i = 0; i < 256; i++) {
     const s = i / 255 * 2 - 1, a = Math.pow(Math.abs(s), 1.15);
     let c;
     if (s >= 0) {
       c = bg.map((v, k) => v + (cy[k] - v) * a);
-      if (a > 0.78) { const w = (a - 0.78) / 0.22 * 0.5; c = c.map(v => v + (255 - v) * w); }
+      if (a > 0.78) { const w = (a - 0.78) / 0.22 * 0.28; c = c.map(v => v + (255 - v) * w); }
     } else {
       c = bg.map((v, k) => v + (co[k] - v) * a * 0.92);
     }
@@ -618,7 +678,7 @@ function pill(text, x, y, color, align = 'center') {
   }
   if (Y === undefined) return;
   occupied.push([X - 2, Y - 2, X + w + 2, Y + h + 2]);
-  ctx.fillStyle = 'rgba(7,13,26,.82)';
+  ctx.fillStyle = 'rgba(18,27,43,.82)';
   ctx.beginPath(); ctx.roundRect(X, Y, w, h, 10); ctx.fill();
   ctx.strokeStyle = color; ctx.globalAlpha = .55; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
   ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -648,13 +708,13 @@ function drawOverlay() {
     ctx.save(); ctx.lineWidth = 1.6;
     ctx.strokeStyle = 'rgba(255,255,255,.82)'; ctx.setLineDash([]);
     paths.strong.forEach(path => ctx.stroke(path));
-    ctx.strokeStyle = 'rgba(255,209,102,.95)'; ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = 'rgba(230,196,119,.95)'; ctx.setLineDash([7, 6]);
     paths.weak.forEach(path => ctx.stroke(path));
     ctx.restore();
     // where the lines cross the segment
     const d = dist(s1, s2), ux = (s2.x - s1.x) / d, uy = (s2.y - s1.y) / d, mx = (s1.x + s2.x) / 2, my = (s1.y + s2.y) / 2;
     sv.forEach(D => { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc((mx + ux * D / 2) * S, (my + uy * D / 2) * S, 2.6, 0, TAU); ctx.fill(); });
-    wvv.forEach(D => { ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc((mx + ux * D / 2) * S, (my + uy * D / 2) * S, 2.6, 0, TAU); ctx.fill(); });
+    wvv.forEach(D => { ctx.fillStyle = '#e6c477'; ctx.beginPath(); ctx.arc((mx + ux * D / 2) * S, (my + uy * D / 2) * S, 2.6, 0, TAU); ctx.fill(); });
   }
   if (st.P) drawProbe();
   // d label
@@ -662,7 +722,7 @@ function drawOverlay() {
     const d = dist(s1, s2), mx = (s1.x + s2.x) / 2 * S, my = (s1.y + s2.y) / 2 * S;
     const nx = -(s2.y - s1.y) / d, ny = (s2.x - s1.x) / d;
     const offset = phone.matches ? 43 : 22;
-    pill(`d = ${d.toFixed(1)} cm`, mx + nx * offset, my + ny * offset, '#c9d6ee');
+    pill(`d = ${d.toFixed(1)} cm`, mx + nx * offset, my + ny * offset, '#c3cddd');
   }
   drawSource(s1, 0);
   drawSource(s2, dphi());
@@ -671,12 +731,12 @@ function drawOverlay() {
   if (!bar) return;
   const x0 = bar[0] + 2, y0 = bar[1] + 29;
   ctx.save();
-  ctx.shadowColor = '#070d1a'; ctx.shadowBlur = 4;
-  ctx.strokeStyle = '#e7eef9'; ctx.lineWidth = 2; ctx.setLineDash([]);
+  ctx.shadowColor = '#121b2b'; ctx.shadowBlur = 4;
+  ctx.strokeStyle = '#dde4ee'; ctx.lineWidth = 2; ctx.setLineDash([]);
   ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + L, y0); ctx.moveTo(x0, y0 - 5); ctx.lineTo(x0, y0 + 5); ctx.moveTo(x0 + L, y0 - 5); ctx.lineTo(x0 + L, y0 + 5); ctx.stroke();
-  ctx.fillStyle = '#e7eef9'; ctx.font = '600 12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillStyle = '#dde4ee'; ctx.font = '600 12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
   const label = `λ = ${lam().toFixed(2)} cm`;
-  ctx.strokeStyle = '#070d1a'; ctx.lineWidth = 2.5; ctx.strokeText(label, x0, y0 - 8);
+  ctx.strokeStyle = '#121b2b'; ctx.lineWidth = 2.5; ctx.strokeText(label, x0, y0 - 8);
   ctx.fillText(label, x0, y0 - 8);
   ctx.restore();
 }
@@ -685,8 +745,8 @@ function drawSource(p, phase) {
   const X = p.x * scale, Y = p.y * scale, w = TAU * st.f * st.t + phase;
   const r = 9 + 2.5 * Math.sin(w);
   ctx.save();
-  ctx.fillStyle = 'rgba(255,209,102,.18)'; ctx.beginPath(); ctx.arc(X, Y, r + 6, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#ffd166'; ctx.strokeStyle = '#2a1d00'; ctx.lineWidth = 2;
+  ctx.fillStyle = 'rgba(230,196,119,.18)'; ctx.beginPath(); ctx.arc(X, Y, r + 6, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#e6c477'; ctx.strokeStyle = '#2a1d00'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(X, Y, 8, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
@@ -705,23 +765,23 @@ function probeInfo() {
 function drawProbe() {
   const P = st.P, S = scale, X = P.x * S, Y = P.y * S, info = probeInfo();
   ctx.save(); ctx.lineWidth = 1.8;
-  [[st.s1, '#3fe0ee'], [st.s2, '#ff8a65']].forEach(([s, c]) => {
+  [[st.s1, '#63c5cf'], [st.s2, '#e3967d']].forEach(([s, c]) => {
     ctx.strokeStyle = c; ctx.setLineDash([]);
     ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(s.x * S, s.y * S); ctx.stroke();
   });
   ctx.restore();
   // probe marker
   ctx.save();
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(7,13,26,.55)';
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(18,27,43,.55)';
   ctx.beginPath(); ctx.arc(X, Y, 9, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(X - 14, Y); ctx.lineTo(X - 4, Y); ctx.moveTo(X + 4, Y); ctx.lineTo(X + 14, Y);
   ctx.moveTo(X, Y - 14); ctx.lineTo(X, Y - 4); ctx.moveTo(X, Y + 4); ctx.lineTo(X, Y + 14); ctx.stroke();
   ctx.restore();
-  const vt = info.verdict === 'strong' ? ['振动加强点', '#3fe0ee'] : info.verdict === 'weak' ? ['振动减弱点', '#ff8a65'] : ['一般点', '#c9d6ee'];
+  const vt = info.verdict === 'strong' ? ['振动加强点', '#63c5cf'] : info.verdict === 'weak' ? ['振动减弱点', '#e3967d'] : ['一般点', '#c3cddd'];
   pill(`${vt[0]} · 振幅 ${info.ampText}A`, X + 16, Y + 30, vt[1], 'left');
   if (!cv.parentElement.classList.contains('compact')) {
-    pill(`PS₁ = ${info.r1.toFixed(2)} cm`, (P.x+st.s1.x)/2*S, (P.y+st.s1.y)/2*S, '#3fe0ee');
-    pill(`PS₂ = ${info.r2.toFixed(2)} cm`, (P.x+st.s2.x)/2*S, (P.y+st.s2.y)/2*S, '#ff8a65');
+    pill(`PS₁ = ${info.r1.toFixed(2)} cm`, (P.x+st.s1.x)/2*S, (P.y+st.s1.y)/2*S, '#63c5cf');
+    pill(`PS₂ = ${info.r2.toFixed(2)} cm`, (P.x+st.s2.x)/2*S, (P.y+st.s2.y)/2*S, '#e3967d');
   }
 }
 
@@ -733,7 +793,7 @@ function drawWave() {
   wctx.clearRect(0, 0, W, H);
   const font = s => `${s} "PingFang SC","Microsoft YaHei",sans-serif`;
   if (!st.P) {
-    wctx.fillStyle = '#8da1c1'; wctx.font = font('14px'); wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
+    wctx.fillStyle = '#98a5ba'; wctx.font = font('14px'); wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
     wctx.fillText('在上方画布中点击放置测点 P，这里会画出它的振动图像', W / 2, H / 2); return;
   }
   const small = phone.matches;
@@ -743,21 +803,21 @@ function drawWave() {
   const Tw = 3 / st.f, t0 = st.t - Tw, A = lh * 0.21;
   const f1 = t => Math.sin(w * t - k * r1), f2 = t => Math.sin(w * t - k * r2 + ph);
   const lanes = [
-    { name: 'S₁ 单独', col: '#3fe0ee', fn: f1, lw: 2 },
-    { name: 'S₂ 单独', col: '#ff8a65', fn: f2, lw: 2 },
-    { name: '叠加 y₁ + y₂', col: '#ffd166', fn: t => f1(t) + f2(t), lw: 2.6 },
+    { name: 'S₁ 单独', col: '#63c5cf', fn: f1, lw: 2 },
+    { name: 'S₂ 单独', col: '#e3967d', fn: f2, lw: 2 },
+    { name: '叠加 y₁ + y₂', col: '#e6c477', fn: t => f1(t) + f2(t), lw: 2.6 },
   ];
   lanes.forEach((ln, i) => {
     const yc = top + lh * (i + 0.5);
-    if (i) { wctx.strokeStyle = '#1e2d49'; wctx.lineWidth = 1; wctx.beginPath(); wctx.moveTo(8, top + lh * i); wctx.lineTo(right, top + lh * i); wctx.stroke(); }
+    if (i) { wctx.strokeStyle = '#283449'; wctx.lineWidth = 1; wctx.beginPath(); wctx.moveTo(8, top + lh * i); wctx.lineTo(right, top + lh * i); wctx.stroke(); }
     // guides at +-A and +-2A
     wctx.save(); wctx.setLineDash([3, 5]); wctx.lineWidth = 1;
-    [[A, '#2b3e62'], [-A, '#2b3e62'], [2 * A, '#3a4d72'], [-2 * A, '#3a4d72']].forEach(([o, c]) => {
+    [[A, '#36455e'], [-A, '#36455e'], [2 * A, '#425270'], [-2 * A, '#425270']].forEach(([o, c]) => {
       wctx.strokeStyle = c; wctx.beginPath(); wctx.moveTo(left, yc - o); wctx.lineTo(right, yc - o); wctx.stroke();
     });
     wctx.restore();
-    wctx.strokeStyle = '#4d6290'; wctx.lineWidth = 1; wctx.beginPath(); wctx.moveTo(left, yc); wctx.lineTo(right, yc); wctx.stroke();
-    wctx.fillStyle = '#8da1c1'; wctx.font = font('10.5px'); wctx.textAlign = 'right'; wctx.textBaseline = 'middle';
+    wctx.strokeStyle = '#56658a'; wctx.lineWidth = 1; wctx.beginPath(); wctx.moveTo(left, yc); wctx.lineTo(right, yc); wctx.stroke();
+    wctx.fillStyle = '#98a5ba'; wctx.font = font('10.5px'); wctx.textAlign = 'right'; wctx.textBaseline = 'middle';
     const tickX = small ? W - 1 : left - 5;
     wctx.fillText('0', tickX, yc);
     if (i === 2) { wctx.fillText('2A', tickX, yc - 2 * A); wctx.fillText('−2A', tickX, yc + 2 * A); }
@@ -775,15 +835,15 @@ function drawWave() {
     wctx.fillStyle = ln.col; wctx.beginPath(); wctx.arc(right, yc - yv * A, 4, 0, TAU); wctx.fill();
     wctx.textAlign = 'left'; wctx.font = font(small ? '600 11px' : '600 12.5px'); wctx.fillStyle = ln.col;
     wctx.fillText(ln.name, small ? 2 : 10, yc - 8);
-    wctx.font = font(small ? '11px' : '11.5px'); wctx.fillStyle = '#8da1c1';
+    wctx.font = font(small ? '11px' : '11.5px'); wctx.fillStyle = '#98a5ba';
     const sign = Math.abs(yv) < .005 ? '' : yv > 0 ? '+' : '−';
     wctx.fillText(`y = ${sign + Math.abs(yv).toFixed(2)}A`, small ? 2 : 10, yc + 9);
   });
   // time axis
-  wctx.fillStyle = '#62779a'; wctx.font = font('11px'); wctx.textAlign = 'center'; wctx.textBaseline = 'top';
+  wctx.fillStyle = '#6c7a93'; wctx.font = font('11px'); wctx.textAlign = 'center'; wctx.textBaseline = 'top';
   ['−3T', '−2T', '−T', '此刻'].forEach((s, i) => {
     const X = left + (right - left) * i / 3;
-    wctx.strokeStyle = '#2b3e62'; wctx.beginPath(); wctx.moveTo(X, bottom); wctx.lineTo(X, bottom + 4); wctx.stroke();
+    wctx.strokeStyle = '#36455e'; wctx.beginPath(); wctx.moveTo(X, bottom); wctx.lineTo(X, bottom + 4); wctx.stroke();
     wctx.fillText(s, Math.min(X, right - 12), bottom + 6);
   });
 }
@@ -1089,7 +1149,7 @@ const questionBank = [
       pt(a.x, a.y, 'a', -4, 15, 'middle') + pt(b.x, b.y, 'b', 4, -8, 'middle') + pt(c.x, c.y, 'c', 2, 16, 'middle') +
       `<rect class="key" x="10" y="224" width="154" height="28" rx="8"/>` + legendCT(20, 238), '双波源干涉图样');
   },
-  steps: ['a 点是两列波的<b>波峰与波峰</b>相遇处，两分振动同向叠加 → 振动加强。',
+  steps: ['a 点是两列波的<b>波峰与波峰</b>相遇处，两列波各自引起的振动（分振动）方向相同、互相叠加 → 振动加强。',
     'b 点是<b>波谷与波谷</b>相遇处，同样是同向叠加 → 也是振动加强点（“谷谷相遇也加强”是高频易错点）。',
     'c 点是<b>波峰与波谷</b>相遇处，两分振动反向叠加 → 振动减弱。',
     '加强点只是振幅最大，质点仍在平衡位置附近往复振动，不会“始终处于波峰”；稳定干涉中加强、减弱的位置固定不变，半个周期后 a 仍是加强点。'],
@@ -1346,7 +1406,7 @@ const questionBank = [
     let hp = '';
     for (let i = 0; i <= 80; i++) { const t = T * i / 80; hp += (i ? 'L' : 'M') + F(170 + a * Math.cosh(t)) + ',' + F(240 - b * Math.sinh(t)); }
     let s = ln(170, 14, 170, 252, 'dash') + tx(164, 28, '中垂线', 't sm', 'end');
-    s += `<path d="${hp}" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="7 5"/>` + tx(282, 32, '减弱线', 't sm go', 'start');
+    s += `<path d="${hp}" fill="none" stroke="#e6c477" stroke-width="1.6" stroke-dasharray="7 5"/>` + tx(282, 32, '减弱线', 't sm go', 'start');
     s += ln(s1.x, s1.y, P.x, P.y, 'lnc') + ln(s2.x, s2.y, P.x, P.y, 'lnr');
     s += dimLab(s1.x, s1.y, P.x, P.y, '6.0 m', -36) + dimLab(s2.x, s2.y, P.x, P.y, '5.0 m', 34);
     s += speaker(s1.x, s1.y, 'S₁') + speaker(s2.x, s2.y, 'S₂') + pt(P.x, P.y, 'P', 10, -6);
@@ -1398,8 +1458,328 @@ const questionBank = [
 ];
 
 /* =========================================================
+   学生视角补充：一句话看懂 + 课本外解题技巧（Claude 物理教研）
+   ========================================================= */
+const EXTRA = {
+  q01: { plain: '看这一点是“谁和谁”相遇：峰遇峰、谷遇谷 → 两列波一起往同一边推 → 加强；峰遇谷 → 一个往上推一个往下拉 → 减弱。',
+    tip: '<b>看图速判：</b>实线×实线、虚线×虚线的交点是加强点；实线×虚线的交点是减弱点。<br><b>排除法：</b>稳定干涉里加强、减弱的位置像“固定轨道”，不会随时间变；选项里出现“始终在波峰”“过一会儿变成减弱点”这类说法，先怀疑它。' },
+  q02: { plain: '先算两条路差多少，再看这个差是“整数个波长”还是“半个波长的奇数倍”。',
+    tip: '<b>除以半波长看奇偶（一步出结论）：</b>算 Δx ÷ (λ/2)。同相波源：结果是偶数 → 加强，奇数 → 减弱。本题 3 ÷ 1 = 3，奇数 → 减弱。' },
+  q03: { plain: '反相就像两个人起步时一个往上、一个往下。路程差正好是整数个波长时，两列波到 Q 点后还是“一上一下”，互相抵消 → 减弱。',
+    tip: '<b>反相 = 结论翻转：</b>先假装两波源同相做出判断，再把结论反过来。<br>用奇偶法：Δx ÷ (λ/2) = 4 ÷ 2 = 2 是偶数，同相时加强，反相就是减弱。' },
+  q04: { plain: '两个振动“同步”（一起上一起下）振幅就相加；“反着来”（一个上一个下）振幅就相减。',
+    tip: '<b>范围检验：</b>合振幅一定在 |A₁ − A₂| 和 A₁ + A₂ 之间，本题是 1 cm ~ 5 cm，超出范围的选项（如 6 cm）直接排除。<br>减弱点振幅为 0 只在两列波振幅相等时成立。' },
+  q05: { plain: '“加强”说的是这个点振动的幅度大（能摆得很高），不是说它一直待在最高点。',
+    tip: '<b>分清两个词：</b>振幅是一个固定的数，表示“最多能摆多远”；位移随时间变化，表示“此刻在哪儿”。<br>看到“加强点位移始终最大”“减弱点位移一定为零”，都是把振幅和位移混为一谈。' },
+  q06: { plain: '在两波源之间的线段上，找出所有“路程差 = 0、1 个波长、2 个波长……”的点，就是加强点。',
+    tip: '<b>从中点出发，每隔 λ/2 一个：</b>线段中点到两波源一样远（Δx = 0），同相时一定加强。往两边每走 λ/2，路程差就变化 λ，又是一个加强点；相邻两个加强点正中间夹着一个减弱点。<br>本题 λ/2 = 1 m：从 2.5 m 向两边各走 1 m、2 m → 0.5、1.5、2.5、3.5、4.5 m 共 5 个加强点，中间夹着 4 个减弱点。' },
+  q07: { plain: '中垂线上两段路一样长，反相波源发出的波到这里还是“一上一下” → 减弱。加强线有几条，数两波源之间线段上有几个加强点就行。',
+    tip: '<b>条数 = 线段上的点数：</b>每条加强（减弱）线都恰好穿过线段 S₁S₂ 一次。<br><b>口诀（d = nλ，n 为整数）：</b>同相时加强线 2n − 1 条；反相时加强线 2n 条。本题 n = 3，反相 → 6 条。' },
+  q08: { plain: '两列波在同一个点引起的位移，直接相加就是实际位移，正负号要带上。',
+    tip: '<b>先定正方向：</b>做叠加题第一步写“规定向上为正”，把每个位移写成带符号的数再相加；结果的正负告诉你在平衡位置上方还是下方。' },
+  q09: { plain: '两个形状相反的脉冲重合时，位移处处抵消，所以那一瞬间绳子是直的；但两个脉冲都还在往前跑，绳上的点并没有停下来。',
+    tip: '<b>“拍照”和“录像”：</b>位移叠加看的是“此刻的照片”，速度要看“下一瞬间”。<br><b>微平移法：</b>把每个脉冲沿传播方向往前挪一点点，看某个点是被抬高还是压低，就知道它此刻往哪运动。这个方法判断质点振动方向非常好用。' },
+  q10: { plain: '先从图上看出两个波源“一个先向上、一个先向下”（反相）；P 到两波源一样远，两列波到 P 时还是一上一下 → 完全抵消。',
+    tip: '<b>只看 t = 0 之后先往哪走：</b>两个波源同时先向上 → 同相；一个向上一个向下 → 反相。再配合“中垂线上 Δx = 0”，马上出答案。' },
+  q11: { plain: 'a 是加强点，振幅是 2A，但它仍在上下振动：此刻在最高点，过 1/4 周期就回到平衡位置。',
+    tip: '<b>把加强点当成一个“大振幅的普通质点”：</b>它就是振幅为 2A 的简谐振动，用熟悉的“每 T/4 走一个振幅”推它任意时刻的位置。是不是加强点，和它此刻在哪儿无关。' },
+  q12: { plain: '用勾股定理算出每个点到两个波源的距离，再看路程差是不是整数个波长。',
+    tip: '<b>先挑不用算的点：</b>N 的横坐标 3 m 正好在两波源中间，在中垂线上，同相直接判加强；M 在连线上，距离直接相减。只有 P 这种一般位置才需要勾股定理。<br>记住常见直角三角形 3-4-5、6-8-10，能省很多计算。' },
+  q13: { plain: '在连线上每挪动一小段 s，离一个波源近了 s、离另一个远了 s，所以路程差变化 2s。',
+    tip: '<b>类比驻波：</b>两列波在连线上相向传播，形成的就是驻波。加强点相当于“波腹”，减弱点相当于“波节”：相邻波腹（或相邻波节）相距 λ/2，波腹到相邻波节相距 λ/4。' },
+  q14: { plain: '离中垂线最近的那条减弱线，路程差正好是半个波长；由此求出波长，再用 v = λf 求频率。',
+    tip: '<b>从中垂线往外数（同相）：</b>中垂线 Δx = 0（加强）→ 第 1 条减弱线 λ/2 → 第 1 条加强线 λ → 第 2 条减弱线 3λ/2 → ……每跨过一条线，Δx 增加 λ/2。题目说“第几条”，直接乘出来就是 Δx。' },
+  q15: { plain: '先判断 P 是减弱点；但两列波振幅不同，抵消不干净，还剩 5 − 3 = 2 cm 的振幅在振动。',
+    tip: '<b>一个周期路程 = 4 倍振幅：</b>不管振幅多大，简谐振动一个周期走 4A，半个周期走 2A。<br>小心：1/4 周期的路程只有从平衡位置或最大位移处出发时才等于 A。' },
+  q16: { plain: '能不能形成稳定的干涉图样，关键看频率是否相同；振幅不一样、起步早晚不一样都没关系，只要步调差一直不变。',
+    tip: '<b>数振动次数：</b>在同一段时间里数一数各自振动了几次。次数相同 → 频率相同 → 能干涉；次数不同 → 不能。图中 2T 内甲、乙都振动 2 次，丙振动 4 次。' }
+};
+questionBank.forEach(q => Object.assign(q, EXTRA[q.id] || {}));
+
+/* =========================================================
+   课程讲解（图文，7 小节）
+   ========================================================= */
+function hypSVG(cx0, cy0, c, D, Y, cls) {
+  const a = D / 2, b = Math.sqrt(c * c - a * a); let d = '';
+  for (let i = 0; i <= 60; i++) { const ly = -Y + 2 * Y * i / 60, lx = Math.abs(a) < 1e-6 ? 0 : a * Math.sqrt(1 + (ly / b) ** 2); d += (i ? 'L' : 'M') + F(cx0 + lx) + ',' + F(cy0 + ly); }
+  return pa(d, cls);
+}
+function pulseRow(y, items, label) {
+  // items: [{c: 中心x, h: 高度(正=上凸), cls}]
+  const bump = (c, h) => x => (Math.abs(x - c) < 45 ? y - h * Math.cos(PI * (x - c) / 90) : y);
+  let g = tx(40, y + 5, label, 't sm', 'middle') + ln(78, y, 420, y, 'guide');
+  items.forEach(it => { g += pa(fnPath(bump(it.c, it.h), it.c - 45, it.c + 45, 60), it.cls); });
+  return g;
+}
+const tryLab = {
+  reset() { $('#bReset').click(); },
+  inphase() { $('#bIn').click(); },
+  anti() { $('#bAnti').click(); },
+  wide() { const r = $('#sD'); r.value = Math.min(+r.max, 30); r.dispatchEvent(new Event('input', { bubbles: true })); },
+  narrow() { const r = $('#sD'); r.value = 9; r.dispatchEvent(new Event('input', { bubbles: true })); },
+  probe() { },
+};
+const LESSON = [
+  { t: '波的叠加原理', sub: '两列波相遇时发生了什么',
+    html: `<p>两列波在绳上相向传播，相遇时会怎样？实验发现两件事：</p>
+      <div class="key"><b>① 独立传播：</b>相遇后，每列波都保持原来的形状、振幅和方向继续前进，就像没遇到过对方一样。<br><b>② 位移相加：</b>在相遇的区域里，每个质点的位移等于两列波<b>单独</b>引起的位移之和（要带正负号）。这叫<b>波的叠加原理</b>。</div>
+      <p>图中两个向上凸的脉冲重叠时，绳子被抬到两倍高；如果一个向上一个向下，重叠时就会互相抵消。</p>`,
+    fig: () => sv(440, 250, pulseRow(50, [{ c: 140, h: 24, cls: 'w1' }, { c: 330, h: 24, cls: 'w2' }], '相遇前') +
+      arrow(150, 18, 190, 18, 'lnc', 'ahc') + arrow(320, 18, 280, 18, 'lnr', 'ahr') +
+      pulseRow(135, [{ c: 235, h: 24, cls: 'w1' }, { c: 235, h: 24, cls: 'w2' }, { c: 235, h: 48, cls: 'w3' }], '相遇时') +
+      tx(300, 100, '位移相加 → 两倍高', 't sm go', 'start') +
+      pulseRow(222, [{ c: 330, h: 24, cls: 'w1' }, { c: 140, h: 24, cls: 'w2' }], '相遇后') +
+      tx(235, 244, '各走各的，形状不变', 't sm', 'middle'), '两列脉冲相遇前后') },
+  { t: '什么是波的干涉', sub: '稳定的“加强区”和“减弱区”',
+    html: `<p>把两个<b>频率相同</b>的波源放进水里，它们发出的水波相遇后，水面上会出现一种<b>稳定</b>的花纹：有些地方振动特别强，有些地方几乎不动，而且这些地方的位置不随时间改变。这种现象叫<b>波的干涉</b>，形成的花纹叫<b>干涉图样</b>。</p>
+      <div class="key">看图：实线是波峰、虚线是波谷。<br><b>实线和实线的交点</b>（峰峰相遇）、<b>虚线和虚线的交点</b>（谷谷相遇）→ 振动加强；它们连成了白色的<b>加强线</b>。<br>实线和虚线的交点（峰谷相遇）→ 振动减弱。</div>
+      <div class="warn2"><b>产生稳定干涉的条件：</b>两列波<b>频率相同</b>、<b>相位差恒定</b>、<b>振动方向相同</b>。满足这些条件的波源叫<b>相干波源</b>。振幅可以不同。</div>`,
+    btn: ['reset', '回到默认状态，看看下面的干涉图样'],
+    fig: () => { const W = 440, H = 260, a = { x: 170, y: 130 }, b = { x: 270, y: 130 }; let g = pattern(a, b, 40, 260, W, H);
+      [0, 40, -40, 80, -80].forEach(D => { g += hypSVG(220, 130, 50, D, 128, 'hyp'); });
+      return sv(W, H, g + src(a.x, a.y, 'S₁') + src(b.x, b.y, 'S₂') + `<rect x="10" y="226" width="236" height="24" rx="8" class="lgbox"/>` + legendCT(20, 238) + ln(160, 238, 184, 238, 'hyp') + tx(190, 242, '加强线', 't sm', 'start'), '干涉图样与加强线'); } },
+  { t: '为什么会加强或减弱：波程差', sub: '看两列波“走了多远”',
+    html: `<p>两个波源步调完全相同（<b>同相</b>）时，P 点是加强还是减弱，取决于两列波从波源走到 P 的<b>路程差</b>，叫<b>波程差</b>：Δx = |PS₁ − PS₂|。</p>
+      <div class="key">波每走一个波长 λ，就重复一次自己的样子。<br>• Δx 是<b>整数个波长</b>（0、λ、2λ…）→ 两列波到 P 时步调一致，一起上一起下 → <b>加强</b>，振幅 A₁ + A₂。<br>• Δx 是<b>半个波长的奇数倍</b>（λ/2、3λ/2…）→ 到 P 时一个上一个下 → <b>减弱</b>，振幅 |A₁ − A₂|。</div>
+      <p>图下方两张小图里，金色曲线是合振动。步调一致时金线变成两倍高；步调相反时金线几乎是平的。</p>`,
+    btn: ['probe', '在下面的画布上点一点，看测点 P 的波程差'],
+    fig: () => { const s1 = { x: 80, y: 120 }, s2 = { x: 200, y: 120 }, P = isect(s1, s2, 150, 90, true);
+      const g = ln(s1.x, s1.y, P.x, P.y, 'lnc') + ln(s2.x, s2.y, P.x, P.y, 'lnr') + dimLab(s1.x, s1.y, P.x, P.y, 'PS₁', 14) + dimLab(s2.x, s2.y, P.x, P.y, 'PS₂', -16) +
+        src(s1.x, s1.y, 'S₁') + src(s2.x, s2.y, 'S₂') + pt(P.x, P.y, 'P') + tx(250, 40, 'Δx = |PS₁ − PS₂|', 't lab', 'start') + tx(250, 64, '它是 λ 的几倍？', 't sm', 'start') +
+        ytPanel({ x: 40, y: 228, w: 160, h: 38, sy: 13, per: 1.5, title: 'Δx = kλ：步调一致', curves: [{ fn: sinP(1), c: 'w1' }, { fn: sinP(1), c: 'w2' }, { fn: sinP(2), c: 'w3' }] }) +
+        ytPanel({ x: 250, y: 228, w: 160, h: 38, sy: 13, per: 1.5, title: 'Δx = (k+½)λ：步调相反', curves: [{ fn: sinP(1), c: 'w1' }, { fn: sinP(1, PI), c: 'w2' }, { fn: () => 0, c: 'w3' }] });
+      return sv(440, 290, g, '波程差与叠加'); } },
+  { t: '加强线和减弱线长什么样', sub: '双曲线、λ/2 间距、数条数',
+    html: `<p>所有“波程差相同”的点连起来，是一条以 S₁、S₂ 为焦点的<b>双曲线</b>（中垂线是 Δx = 0 的特殊情况）。所以加强线、减弱线都是一族双曲线，<b>交替排列</b>。</p>
+      <div class="key">• 在两波源之间的线段上，相邻两个加强点相距 <b>λ/2</b>，加强点正中间夹着一个减弱点。<br>• 每条加强线都和这条线段交于一点，所以<b>数线段上的加强点</b>就知道有几条加强线。<br>• 口诀：两波源相距 d = nλ 时，同相有 <b>2n − 1</b> 条加强线。</div>
+      <p>波源离得越远（d 越大），线就越多越密；波长越短，线也越密。</p>`,
+    btn: ['wide', '把波源间距拉大，看线变多'],
+    fig: () => { const cx0 = 220, cy0 = 120, L = 60, c = 90; let g = '';
+      [0, L, -L, 2 * L, -2 * L].forEach(D => g += hypSVG(cx0, cy0, c, D, 105, 'hyp'));
+      [L / 2, -L / 2, 1.5 * L, -1.5 * L, 2.5 * L, -2.5 * L].forEach(D => g += hypSVG(cx0, cy0, c, D, 105, 'hypw'));
+      g += ln(cx0 - c, cy0, cx0 + c, cy0, 'ln');
+      for (let m = -2; m <= 2; m++) g += ci(cx0 + m * L / 2, cy0, 3.6, 'pt');
+      g += arrow(cx0 + 2, cy0 + 40, cx0 + L / 2 - 2, cy0 + 40, 'ax') + arrow(cx0 + L / 2 - 2, cy0 + 40, cx0 + 2, cy0 + 40, 'ax') + tx(cx0 + L / 4, cy0 + 58, 'λ/2', 't lab');
+      g += src(cx0 - c, cy0, 'S₁', -16, 5) + src(cx0 + c, cy0, 'S₂', 16, 5);
+      g += ln(20, 238, 44, 238, 'hyp') + tx(50, 242, '加强线', 't sm', 'start') + ln(120, 238, 144, 238, 'hypw') + tx(150, 242, '减弱线', 't sm', 'start') + tx(420, 242, 'd = 3λ，同相：5 条加强线', 't sm', 'end');
+      return sv(440, 255, g, '加强线和减弱线的分布'); } },
+  { t: '两个波源反相时', sub: '结论正好反过来',
+    html: `<p>如果两个波源起振方向相反（一个先向上，一个先向下），叫<b>反相</b>。它们发出的波起步就差了半个周期。</p>
+      <div class="key">反相时结论正好反过来：<br>• Δx = (2k + 1)·λ/2 → <b>加强</b>；Δx = kλ → <b>减弱</b>。<br>• 中垂线上 Δx = 0，反相时是<b>减弱线</b>。</div>
+      <div class="warn2">做题小技巧：先假装两波源同相判断，最后把结论翻过来。</div>`,
+    btn: ['anti', '切换成反相，看中垂线变成虚线'],
+    fig: () => { const g = (ox, title, anti) => {
+        let s = tx(ox + 100, 30, title, 't sm') + ln(ox + 100, 44, ox + 100, 180, anti ? 'hypw' : 'hyp') + ln(ox + 40, 120, ox + 160, 120, 'ln') +
+          src(ox + 40, 120, 'S₁', 0, 26) + src(ox + 160, 120, 'S₂', 0, 26) + vibArrow(ox + 16, 120, true, 'c') + vibArrow(ox + 184, 120, !anti, anti ? 'r' : 'c');
+        return s + tx(ox + 100, 202, anti ? '中垂线：减弱' : '中垂线：加强', anti ? 't sm co' : 't sm cy');
+      };
+      return sv(440, 215, g(10, '同相：一起向上起振', false) + g(230, '反相：一上一下', true), '同相与反相对比'); } },
+  { t: '常见误区', sub: '考试最爱考的几个坑',
+    html: `<div class="myth">
+      <div><s>加强点始终在波峰</s>　<em>✓ 加强点只是振幅最大，位移在 −2A ~ 2A 之间不停变化，有时也为零。</em></div>
+      <div><s>减弱点一定静止</s>　<em>✓ 只有两列波振幅相等时才静止；振幅不等时仍以 |A₁ − A₂| 振动。</em></div>
+      <div><s>加强点和减弱点会轮流交换</s>　<em>✓ 稳定干涉中它们的位置是固定的。</em></div>
+      <div><s>谷谷相遇会减弱</s>　<em>✓ 谷谷相遇和峰峰相遇一样，都是加强。</em></div>
+      <div><s>两列波振幅必须相同才能干涉</s>　<em>✓ 关键是频率相同、相位差恒定，振幅可以不同。</em></div></div>`,
+    fig: () => { const o = { x: 60, y: 125, w: 340, h: 80, sy: 32, per: 2, ylab: 'y', ticks: [[2, '2A'], [-2, '−2A']], xt: [[0.5, 'T/2'], [1, 'T'], [1.5, '3T/2'], [2, '2T']], curves: [{ fn: sinP(2), c: 'w3' }], title: '加强点的振动：振幅不变，位移在变' };
+      return sv(440, 250, ytPanel(o) + arrow(380, 125, 380, 63, 'lnc', 'ahc') + tx(372, 58, '振幅 2A', 't sm cy', 'end') +
+        ci(o.x + o.w / 4, o.y, 4, 'pt') + tx(o.x + o.w / 4 + 8, o.y - 10, '这一刻位移为 0', 't sm', 'start'), '振幅与位移的区别'); } },
+  { t: '生活中的干涉', sub: '降噪耳机、音箱、水波槽',
+    html: `<ul>
+      <li><b>主动降噪耳机：</b>耳机的麦克风听到外面的噪声，立刻发出一列和噪声<b>反相</b>的声波，两者叠加后互相抵消，耳朵里就安静了（见图）。</li>
+      <li><b>两个音箱：</b>两个音箱播放同一个单音，你在它们前面横着走，会听到声音<b>一会儿响一会儿轻</b>，那就是走过了加强区和减弱区。</li>
+      <li><b>水波槽：</b>课本上用两根同步振动的细杆拍打水面，就能看到稳定的干涉图样，和上面实验室里的画面一样。</li></ul>
+      <div class="key">一句话总结：<b>干涉是波特有的现象</b>，能发生干涉就说明它是波。</div>`,
+    fig: () => { const row = (y, fn, cls, lab) => tx(56, y + 5, lab, 't sm') + ln(96, y, 420, y, 'guide') + pa(fnPath(x => y - fn(x) * 22, 100, 416), cls);
+      const f = x => Math.sin(TAU * (x - 100) / 80) * 0.7 + Math.sin(TAU * (x - 100) / 37) * 0.3;
+      return sv(440, 230, row(45, f, 'w2', '噪声') + row(120, x => -f(x), 'w1', '反相声波') + row(195, () => 0, 'w3', '叠加后') +
+        tx(258, 92, '+', 't b') + tx(258, 168, '=', 't b'), '主动降噪原理'); } },
+];
+(function buildLesson() {
+  const body = $('#lessonBody'); if (!body) return;
+  body.innerHTML = `<div class="lesson-nav">${LESSON.map((l, i) => `<button data-i="${i}">${i + 1}. ${l.t}</button>`).join('')}</div>` +
+    LESSON.map((l, i) => `<details class="sec" id="sec${i}" ${i === 0 ? 'open' : ''}>
+      <summary><span class="no">${i + 1}</span>${l.t}<span class="sub">${l.sub}</span></summary>
+      <div class="sec-body"><div>${l.html}${l.btn ? `<button class="btn try" data-act="${l.btn[0]}">${l.btn[1]}</button>` : ''}</div><div class="fig">${l.fig()}</div></div>
+    </details>`).join('');
+  body.querySelectorAll('.lesson-nav button').forEach(b => b.addEventListener('click', () => {
+    const d = $('#sec' + b.dataset.i); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  body.querySelectorAll('.try').forEach(b => b.addEventListener('click', () => {
+    tryLab[b.dataset.act]();
+    $('#field').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+})();
+
+/* =========================================================
    Tab 2 : quiz engine
    ========================================================= */
+/* =========================================================
+   答对特效：干涉波纹 + 粒子迸发 + 相干“叮”声
+   ========================================================= */
+const FX = (() => {
+  const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let cv = null, cx = null, W = 0, H = 0, R = 1, effects = [], running = false, last = 0;
+  function ensure() {
+    if (!cv) { cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv); cx = cv.getContext('2d'); }
+    R = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * R; cv.height = H * R;
+  }
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  function label(text, x, y, color, k) {
+    const sc = k < 1 ? 0.6 + 0.4 * (1 - Math.pow(1 - k, 3)) + Math.sin(k * Math.PI) * 0.12 : 1;
+    cx.save(); cx.translate(x, y); cx.scale(sc, sc);
+    cx.font = '700 17px "PingFang SC","Microsoft YaHei",sans-serif';
+    const w = cx.measureText(text).width + 26;
+    cx.fillStyle = 'rgba(18,27,43,.88)'; cx.beginPath(); cx.roundRect(-w / 2, -17, w, 34, 17); cx.fill();
+    cx.strokeStyle = color; cx.lineWidth = 1.5; cx.stroke();
+    cx.fillStyle = color; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(text, 0, 1);
+    cx.restore();
+  }
+  // 两个相干波源在 (x, y) 两侧发出真实叠加的水波：加强线（双曲线）逐条点亮
+  function interfere(x, y, o) {
+    const half = o.half, Rm = o.R, lam = o.lam, v = o.v, T = o.T, cell = o.cell || 3;
+    const bw = Math.ceil(Rm * 2 / cell), bh = Math.ceil(Rm * 2 * (o.aspect || .72) / cell);
+    const off = document.createElement('canvas'); off.width = bw; off.height = bh;
+    const octx = off.getContext('2d'), img = octx.createImageData(bw, bh), data = img.data;
+    const x0 = x - bw * cell / 2, y0 = y - bh * cell / 2;
+    const r1 = new Float32Array(bw * bh), r2 = new Float32Array(bw * bh), rc = new Float32Array(bw * bh);
+    for (let j = 0, i = 0; j < bh; j++) for (let n = 0; n < bw; n++, i++) {
+      const px = x0 + (n + .5) * cell - x, py = y0 + (j + .5) * cell - y;
+      r1[i] = Math.hypot(px + half, py); r2[i] = Math.hypot(px - half, py); rc[i] = Math.hypot(px, py);
+    }
+    const k = TAU / lam, w = TAU * v / lam, d = 2 * half, hyp = [];
+    for (let m = -20; m <= 20; m++) if (Math.abs(m * lam) < d - 2) hyp.push(m * lam);
+    return {
+      t: 0,
+      step(dt) {
+        const t = (this.t += dt); if (t > T) return false;
+        const front = v * t, fade = t < T - .5 ? 1 : clamp01((T - t) / .5);
+        for (let i = 0, q = 0; i < r1.length; i++, q += 4) {
+          let a = 0;
+          if (r1[i] < front) a += Math.sin(w * t - k * r1[i]) * clamp01((front - r1[i]) / 14);
+          if (r2[i] < front) a += Math.sin(w * t - k * r2[i]) * clamp01((front - r2[i]) / 14);
+          const val = a / 2, fall = Math.pow(clamp01(1 - rc[i] / Rm), .7);
+          const al = Math.pow(Math.abs(val), 1.15) * fall * fade * 0.9;
+          if (val > 0) { data[q] = 99; data[q + 1] = 197; data[q + 2] = 207; } else { data[q] = 227; data[q + 1] = 150; data[q + 2] = 125; }
+          data[q + 3] = al * 255;
+        }
+        octx.putImageData(img, 0, 0);
+        cx.imageSmoothingEnabled = true; cx.drawImage(off, x0, y0, bw * cell, bh * cell);
+        // 加强线：干涉图样形成后逐条亮起，光点沿线向外跑
+        const hk = clamp01((t - o.lineAt) / .35) * fade;
+        if (hk > 0) {
+          cx.save(); cx.beginPath(); cx.arc(x, y, Math.min(front, Rm) * .96, 0, TAU); cx.clip();
+          cx.strokeStyle = `rgba(255,255,255,${.85 * hk})`; cx.lineWidth = 2; cx.shadowColor = '#63c5cf'; cx.shadowBlur = 10;
+          const c = half, hy = bh * cell / 2 * .92;   // 加强线只画在波纹区域内
+          hyp.forEach((D, idx) => {
+            const a = D / 2, b = Math.sqrt(c * c - a * a), sh = clamp01((t - o.lineAt - Math.abs(idx - (hyp.length - 1) / 2) * .05) / .25);
+            if (sh <= 0) return;
+            cx.globalAlpha = sh;
+            cx.beginPath();
+            for (let s2 = -1; s2 <= 1.0001; s2 += .04) {
+              const ly = s2 * hy, lx = Math.abs(a) < 1e-6 ? 0 : a * Math.sqrt(1 + (ly / b) ** 2);
+              s2 === -1 ? cx.moveTo(x + lx, y + ly) : cx.lineTo(x + lx, y + ly);
+            }
+            cx.stroke();
+            const run = (t - o.lineAt) * v * .55;               // 光点
+            [-1, 1].forEach(sg => {
+              const ly = sg * (run % hy), lx = Math.abs(a) < 1e-6 ? 0 : a * Math.sqrt(1 + (ly / b) ** 2);
+              cx.fillStyle = '#e6c477'; cx.beginPath(); cx.arc(x + lx, y + ly, 2.6, 0, TAU); cx.fill();
+            });
+          });
+          cx.restore();
+        }
+        // 两个波源
+        [-half, half].forEach((dx, n) => {
+          const pr = 5 + 1.6 * Math.sin(w * t);
+          cx.globalAlpha = fade; cx.fillStyle = 'rgba(230,196,119,.25)'; cx.beginPath(); cx.arc(x + dx, y, pr + 5, 0, TAU); cx.fill();
+          cx.fillStyle = '#e6c477'; cx.beginPath(); cx.arc(x + dx, y, pr, 0, TAU); cx.fill();
+          if (o.names) { cx.fillStyle = '#fff'; cx.font = '700 13px "Times New Roman",serif'; cx.textAlign = 'center'; cx.fillText(n ? 'S₂' : 'S₁', x + dx, y + 22); }
+        });
+        cx.globalAlpha = 1;
+        if (t > o.labelAt) label(o.text, x, y - (o.labelDy || 0), '#73c79a', clamp01((t - o.labelAt) / .3));
+        return true;
+      }
+    };
+  }
+  // 答错：一列波 + 一列反相波 → 叠加成一条直线（振动减弱）
+  function cancel(x, y, wdt) {
+    const T = 1.25, lam = 46, A = 11;
+    return {
+      t: 0,
+      step(dt) {
+        const t = (this.t += dt); if (t > T) return false;
+        const merge = clamp01((t - .2) / .45), fade = t < T - .3 ? 1 : clamp01((T - t) / .3);
+        const off = (1 - merge) * 16, ph = t * 9;
+        const draw = (sgn, col, dy) => {
+          cx.strokeStyle = col; cx.lineWidth = 2.2; cx.globalAlpha = fade * (1 - merge * .85);
+          cx.beginPath();
+          for (let u = -wdt / 2; u <= wdt / 2; u += 3) { const Y = y + dy + sgn * A * Math.sin(TAU * u / lam - ph) * (1 - Math.abs(u) / (wdt * .62)); u === -wdt / 2 ? cx.moveTo(x + u, Y) : cx.lineTo(x + u, Y); }
+          cx.stroke();
+        };
+        draw(1, '#63c5cf', -off); draw(-1, '#e3967d', off);
+        cx.globalAlpha = fade * merge; cx.strokeStyle = '#e6c477'; cx.lineWidth = 2.6;
+        cx.beginPath(); cx.moveTo(x - wdt / 2, y); cx.lineTo(x + wdt / 2, y); cx.stroke();
+        cx.globalAlpha = 1;
+        if (t > .55) label('振动减弱 · 再想想', x, y - 30, '#e3967d', clamp01((t - .55) / .25));
+        return true;
+      }
+    };
+  }
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || 1 / 60); last = now;
+    cx.setTransform(R, 0, 0, R, 0, 0); cx.clearRect(0, 0, W, H);
+    effects = effects.filter(e => e.step(dt));
+    if (effects.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, W, H); }
+  }
+  function add(e) { effects.push(e); if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  let actx = null;
+  function tone(freqs, gap, dur, vol) {
+    if (!soundOn()) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = actx.currentTime;
+      freqs.forEach((f, i) => {
+        const o = actx.createOscillator(), g = actx.createGain(), t0 = now + i * gap;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .015); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur);
+        o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur + .05);
+      });
+    } catch (e) { }
+  }
+  const SND_KEY = 'wave-interference-sound';
+  function soundOn() { try { return localStorage.getItem(SND_KEY) !== 'off'; } catch (e) { return true; } }
+  function setSound(on) { try { localStorage.setItem(SND_KEY, on ? 'on' : 'off'); } catch (e) { } }
+  return {
+    soundOn, setSound,
+    correct(optEl) {
+      tone([659.25, 659.25, 987.77], .0, .6, .07);              // 两个同频音同时响起 = 相干叠加
+      if (reduce()) return;
+      ensure();
+      const o = optEl.getBoundingClientRect(), small = W < 600;
+      const x = o.left + o.width / 2, y = o.top + o.height / 2;
+      add(interfere(x, y, { half: small ? 52 : 72, R: small ? 170 : 230, lam: small ? 24 : 30, v: 300, T: 1.9, lineAt: .62, labelAt: .7, text: '✓ 振动加强', labelDy: 0, aspect: .62 }));
+    },
+    wrong(optEl) {
+      tone([392, 398], 0, .55, .05);                             // 频率相近的两个音 → 听得到“拍”
+      if (reduce()) return;
+      ensure();
+      const o = optEl.getBoundingClientRect();
+      add(cancel(o.left + o.width / 2, o.top + o.height / 2, Math.min(260, o.width * .7)));
+    },
+    finale() {
+      tone([523.25, 659.25, 783.99, 1046.5], .1, 1.2, .08);
+      if (reduce()) return;
+      ensure();
+      const m = Math.min(W, H);
+      add(interfere(W / 2, H / 2, { half: m * .14, R: m * .62, lam: m * .055, v: m * .55, T: 3.4, lineAt: 1.1, labelAt: 1.2, text: `🎉 ${questionBank.length}/${questionBank.length} 全部振动加强！`, labelDy: 0, aspect: H / W * 1.5, cell: 4, names: true }));
+    }
+  };
+})();
+const PRAISE = ['振动加强！答对了', '峰峰相遇，完全正确', 'Δx = kλ，稳稳加强', '两列波步调一致，满分！', '相干叠加，思路清晰'];
+let streak = 0;
+
 const LS_KEY = 'wave-interference-quiz-v1';
 const store = {
   warn() { $('#storageNote').textContent = ' 浏览器无法保存记录，本次进度仅在当前页面有效。'; },
@@ -1465,8 +1845,10 @@ function renderQ(q, no) {
     </div>
     <div class="exp" hidden>
       <div class="ans">正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div>
+      ${q.plain ? `<div class="plain"><span>一句话看懂</span>${q.plain}</div>` : ''}
       <h4>分步推导</h4><ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <div class="formula"><span>核心公式</span>${q.formula}</div>
+      ${q.tip ? `<div class="tip"><span>💡 解题技巧（课本外）</span>${q.tip}</div>` : ''}
     </div>`;
   let chosen = null, locked = false;
   const opts = [...el.querySelectorAll('.opt')], sub = el.querySelector('.sub'), peek = el.querySelector('.peek'),
@@ -1484,17 +1866,29 @@ function renderQ(q, no) {
     if (!ok) opts.find(b => +b.dataset.o === chosen).classList.add('wrong');
     opts.forEach(b => b.classList.remove('sel'));
     setStatus(ok ? 'ok' : 'redo');
-    if (ok && questionBank.every(item => rec[item.id] === 'ok')) {
+    const allDone = ok && questionBank.every(item => rec[item.id] === 'ok');
+    if (allDone) {
       showDone();
       $('#qList').append(el); // Keep the last answer and its explanation accessible.
     }
-    fb.textContent = ok ? '✓ 回答正确！' : '✗ 回答错误，看看下面的推导，这道题已记为待重做';
+    if (ok) {
+      streak++;
+      fb.innerHTML = `✓ ${PRAISE[Math.random() * PRAISE.length | 0]}` + (streak >= 2 ? `<span class="streak">🔥 连续加强 ×${streak}</span>` : '');
+      const right = opts.find(b => +b.dataset.o === q.ans);
+      right.classList.add('pop'); el.classList.remove('win'); void el.offsetWidth; el.classList.add('win');
+      const bar = $('#qBar'); bar.classList.remove('shine'); void bar.offsetWidth; bar.classList.add('shine');
+      if (allDone) FX.finale(); else FX.correct(right);
+    } else {
+      streak = 0;
+      FX.wrong(opts.find(b => +b.dataset.o === chosen));
+      fb.textContent = '✗ 回答错误，看看下面的推导，这道题已记为待重做';
+    }
     fb.className = 'fb ' + (ok ? 'ok' : 'bad');
     if (!ok) { exp.hidden = false; peek.textContent = '收起解析'; }
   });
   peek.addEventListener('click', () => {
     if (!locked) {
-      lock(); opts.forEach(b => b.classList.remove('sel')); setStatus('redo');
+      lock(); opts.forEach(b => b.classList.remove('sel')); setStatus('redo'); streak = 0;
       fb.textContent = '已查看解析，本题记为“待重做”'; fb.className = 'fb peek';
     }
     exp.hidden = !exp.hidden;
@@ -1504,6 +1898,9 @@ function renderQ(q, no) {
 }
 
 $('#bNew').addEventListener('click', drawSet);
+const syncSnd = () => { $('#bSnd').textContent = FX.soundOn() ? '🔊 音效开' : '🔇 音效关'; };
+$('#bSnd').addEventListener('click', () => { FX.setSound(!FX.soundOn()); syncSnd(); });
+syncSnd();
 $('#bClear').addEventListener('click', () => {
   if (!confirm('确定要清空全部做题记录吗？清空后所有题目都会重新变为“未做”。')) return;
   rec = {}; store.save(rec); drawSet();
