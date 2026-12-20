@@ -165,6 +165,12 @@ input[type=range]{display:block;width:100%;accent-color:rgb(var(--k8));margin:0;
 .exp ol{margin:0;padding-left:22px}
 .exp li{margin:4px 0}
 .ans{font-size:14.5px}
+.hint-h{margin-top:14px!important}
+.hint-h small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+.steps li.final{color:var(--text)}
+.steps li:not([hidden]){animation:hintIn .35s ease}
+@keyframes hintIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.nexthint{margin:4px 0 2px;border-color:rgba(var(--k10),.55);color:var(--gold)}
 .ansbox{margin-top:12px;padding:10px 12px;border:1px dashed var(--line2);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .ans-hint{color:var(--muted);font-size:13px;flex:1;min-width:200px}
 .ansbox .ans:not([hidden]){flex:1}
@@ -1506,24 +1512,24 @@ const EXTRA = {
   q01: { plain: '看这一点是“谁和谁”相遇：峰遇峰、谷遇谷 → 两列波一起往同一边推 → 加强；峰遇谷 → 一个往上推一个往下拉 → 减弱。',
     tip: '<b>看图速判：</b>实线×实线、虚线×虚线的交点是加强点；实线×虚线的交点是减弱点。<br><b>排除法：</b>稳定干涉里加强、减弱的位置像“固定轨道”，不会随时间变；选项里出现“始终在波峰”“过一会儿变成减弱点”这类说法，先怀疑它。' },
   q02: { plain: '先算两条路差多少，再看这个差是“整数个波长”还是“半个波长的奇数倍”。',
-    tip: '<b>除以半波长看奇偶（一步出结论）：</b>算 Δx ÷ (λ/2)。同相波源：结果是偶数 → 加强，奇数 → 减弱。本题 3 ÷ 1 = 3，奇数 → 减弱。' },
-  q03: { plain: '反相就像两个人起步时一个往上、一个往下。路程差正好是整数个波长时，两列波到 Q 点后还是“一上一下”，互相抵消 → 减弱。',
-    tip: '<b>反相 = 结论翻转：</b>先假装两波源同相做出判断，再把结论反过来。<br>用奇偶法：Δx ÷ (λ/2) = 4 ÷ 2 = 2 是偶数，同相时加强，反相就是减弱。' },
+    tip: '<b>除以半波长看奇偶（一步出结论）：</b>算 Δx ÷ (λ/2)。同相波源：结果是偶数 → 加强，奇数 → 减弱。本题自己算一算 Δx ÷ (λ/2) 是奇数还是偶数。' },
+  q03: { plain: '反相就像两个人起步时一个往上、一个往下。所以要先算出 Q 点的路程差，再想一想：反相时，路程差是整数个波长会怎样？',
+    tip: '<b>反相 = 结论翻转：</b>先假装两波源同相做出判断，再把结论反过来。<br>用奇偶法：先算 Δx ÷ (λ/2)，偶数在同相时加强，奇数在同相时减弱，反相时再翻过来。' },
   q04: { plain: '两个振动“同步”（一起上一起下）振幅就相加；“反着来”（一个上一个下）振幅就相减。',
     tip: '<b>范围检验：</b>合振幅一定在 |A₁ − A₂| 和 A₁ + A₂ 之间，本题是 1 cm ~ 5 cm，超出范围的选项（如 6 cm）直接排除。<br>减弱点振幅为 0 只在两列波振幅相等时成立。' },
   q05: { plain: '“加强”说的是这个点振动的幅度大（能摆得很高），不是说它一直待在最高点。',
     tip: '<b>分清两个词：</b>振幅是一个固定的数，表示“最多能摆多远”；位移随时间变化，表示“此刻在哪儿”。<br>看到“加强点位移始终最大”“减弱点位移一定为零”，都是把振幅和位移混为一谈。' },
   q06: { plain: '在两波源之间的线段上，找出所有“路程差 = 0、1 个波长、2 个波长……”的点，就是加强点。',
-    tip: '<b>从中点出发，每隔 λ/2 一个：</b>线段中点到两波源一样远（Δx = 0），同相时一定加强。往两边每走 λ/2，路程差就变化 λ，又是一个加强点；相邻两个加强点正中间夹着一个减弱点。<br>本题 λ/2 = 1 m：从 2.5 m 向两边各走 1 m、2 m → 0.5、1.5、2.5、3.5、4.5 m 共 5 个加强点，中间夹着 4 个减弱点。' },
+    tip: '<b>从中点出发，每隔 λ/2 一个：</b>线段中点到两波源一样远（Δx = 0），同相时一定加强。往两边每走 λ/2，路程差就变化 λ，又是一个加强点；相邻两个加强点正中间夹着一个减弱点。<br>本题 λ/2 = 1 m：从中点 2.5 m 出发向两边数一数，注意不能超出线段、波源本身不算。' },
   q07: { plain: '中垂线上两段路一样长，反相波源发出的波到这里还是“一上一下” → 减弱。加强线有几条，数两波源之间线段上有几个加强点就行。',
-    tip: '<b>条数 = 线段上的点数：</b>每条加强（减弱）线都恰好穿过线段 S₁S₂ 一次。<br><b>口诀（d = nλ，n 为整数）：</b>同相时加强线 2n − 1 条；反相时加强线 2n 条。本题 n = 3，反相 → 6 条。' },
+    tip: '<b>条数 = 线段上的点数：</b>每条加强（减弱）线都恰好穿过线段 S₁S₂ 一次。<br><b>口诀（d = nλ，n 为整数）：</b>同相时加强线 2n − 1 条；反相时加强线 2n 条。本题 d = 3λ，代入口诀试试。' },
   q08: { plain: '两列波在同一个点引起的位移，直接相加就是实际位移，正负号要带上。',
     tip: '<b>先定正方向：</b>做叠加题第一步写“规定向上为正”，把每个位移写成带符号的数再相加；结果的正负告诉你在平衡位置上方还是下方。' },
   q09: { plain: '两个形状相反的脉冲重合时，位移处处抵消，所以那一瞬间绳子是直的；但两个脉冲都还在往前跑，绳上的点并没有停下来。',
     tip: '<b>“拍照”和“录像”：</b>位移叠加看的是“此刻的照片”，速度要看“下一瞬间”。<br><b>微平移法：</b>把每个脉冲沿传播方向往前挪一点点，看某个点是被抬高还是压低，就知道它此刻往哪运动。这个方法判断质点振动方向非常好用。' },
-  q10: { plain: '先从图上看出两个波源“一个先向上、一个先向下”（反相）；P 到两波源一样远，两列波到 P 时还是一上一下 → 完全抵消。',
+  q10: { plain: '先从图上看出两个波源“一个先向上、一个先向下”（反相）；再看 P 到两波源的距离关系，判断两列波到 P 时是“一起上下”还是“一上一下”。',
     tip: '<b>只看 t = 0 之后先往哪走：</b>两个波源同时先向上 → 同相；一个向上一个向下 → 反相。再配合“中垂线上 Δx = 0”，马上出答案。' },
-  q11: { plain: 'a 是加强点，振幅是 2A，但它仍在上下振动：此刻在最高点，过 1/4 周期就回到平衡位置。',
+  q11: { plain: 'a 是加强点，振幅是 2A，但它仍在上下振动。想一想：从最高点出发，经过 1/4 周期会走到哪里？',
     tip: '<b>把加强点当成一个“大振幅的普通质点”：</b>它就是振幅为 2A 的简谐振动，用熟悉的“每 T/4 走一个振幅”推它任意时刻的位置。是不是加强点，和它此刻在哪儿无关。' },
   q12: { plain: '用勾股定理算出每个点到两个波源的距离，再看路程差是不是整数个波长。',
     tip: '<b>先挑不用算的点：</b>N 的横坐标 3 m 正好在两波源中间，在中垂线上，同相直接判加强；M 在连线上，距离直接相减。只有 P 这种一般位置才需要勾股定理。<br>记住常见直角三角形 3-4-5、6-8-10，能省很多计算。' },
@@ -1531,12 +1537,14 @@ const EXTRA = {
     tip: '<b>类比驻波：</b>两列波在连线上相向传播，形成的就是驻波。加强点相当于“波腹”，减弱点相当于“波节”：相邻波腹（或相邻波节）相距 λ/2，波腹到相邻波节相距 λ/4。' },
   q14: { plain: '离中垂线最近的那条减弱线，路程差正好是半个波长；由此求出波长，再用 v = λf 求频率。',
     tip: '<b>从中垂线往外数（同相）：</b>中垂线 Δx = 0（加强）→ 第 1 条减弱线 λ/2 → 第 1 条加强线 λ → 第 2 条减弱线 3λ/2 → ……每跨过一条线，Δx 增加 λ/2。题目说“第几条”，直接乘出来就是 Δx。' },
-  q15: { plain: '先判断 P 是减弱点；但两列波振幅不同，抵消不干净，还剩 5 − 3 = 2 cm 的振幅在振动。',
+  q15: { plain: '先判断 P 是加强点还是减弱点；注意两列波振幅不同，减弱点也不一定静止。',
     tip: '<b>一个周期路程 = 4 倍振幅：</b>不管振幅多大，简谐振动一个周期走 4A，半个周期走 2A。<br>小心：1/4 周期的路程只有从平衡位置或最大位移处出发时才等于 A。' },
   q16: { plain: '能不能形成稳定的干涉图样，关键看频率是否相同；振幅不一样、起步早晚不一样都没关系，只要步调差一直不变。',
-    tip: '<b>数振动次数：</b>在同一段时间里数一数各自振动了几次。次数相同 → 频率相同 → 能干涉；次数不同 → 不能。图中 2T 内甲、乙都振动 2 次，丙振动 4 次。' }
+    tip: '<b>数振动次数：</b>在同一段时间里数一数各自振动了几次。次数相同 → 频率相同 → 能干涉；次数不同 → 不能。在图中同一段时间里，数一数甲、乙、丙各振动了几次。' }
 };
+const HINTS = { q01: 2, q02: 2, q03: 2, q04: 1, q05: 2, q06: 1, q07: 2, q08: 1, q09: 1, q10: 2, q11: 1, q12: 2, q13: 2, q14: 2, q15: 2, q16: 2};
 questionBank.forEach(q => Object.assign(q, EXTRA[q.id] || {}));
+questionBank.forEach(q => { q.hints = Math.min(HINTS[q.id] ?? q.steps.length - 1, q.steps.length - 1); });
 
 /* =========================================================
    课程讲解（图文，7 小节）
@@ -1887,18 +1895,30 @@ function renderQ(q, no) {
     </div>
     <div class="exp" hidden>
       ${q.plain ? `<div class="plain"><span>一句话看懂</span>${q.plain}</div>` : ''}
-      <h4>分步推导</h4><ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <div class="formula"><span>核心公式</span>${q.formula}</div>
       ${q.tip ? `<details class="tip"><summary>💡 解题技巧</summary><div class="tip-c">${q.tip}</div></details>` : ''}
-      <div class="ansbox"><span class="ans-hint">先根据上面的解析自己再想一想，想好了可以重新选择作答。</span><button class="btn showans">👁 查看正确答案</button><div class="ans" hidden>正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div></div>
+      <h4 class="hint-h">分步提示 <small>卡住了就点一步，能自己想出来就别点</small></h4>
+      <ol class="steps">${q.steps.map((s, i) => `<li class="${i < q.hints ? 'hint' : 'final'}" hidden>${s}</li>`).join('')}</ol>
+      <button class="btn nexthint"></button>
+      <div class="ansbox"><span class="ans-hint">想好了可以重新选择作答；实在想不出来，再看答案。</span><button class="btn showans">👁 查看正确答案和完整推导</button><div class="ans" hidden>正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div></div>
     </div>`;
   let chosen = null, locked = false, peeked = false;
   const opts = [...el.querySelectorAll('.opt')], sub = el.querySelector('.sub'), peek = el.querySelector('.peek'),
     fb = el.querySelector('.fb'), exp = el.querySelector('.exp'), qst = el.querySelector('.qst'),
-    showAns = el.querySelector('.showans'), ansEl = el.querySelector('.ans'), ansHint = el.querySelector('.ans-hint');
+    showAns = el.querySelector('.showans'), ansEl = el.querySelector('.ans'), ansHint = el.querySelector('.ans-hint'),
+    stepLis = [...el.querySelectorAll('.steps li')], nextHint = el.querySelector('.nexthint'), hintH = el.querySelector('.hint-h');
+  let shown = 0;
+  const syncHint = () => {
+    const left = q.hints - shown;
+    nextHint.hidden = left <= 0 || !ansEl.hidden;
+    nextHint.textContent = shown ? `💡 再给一步提示（还剩 ${left} 步）` : `💡 给我一步提示（共 ${q.hints} 步）`;
+    if (left <= 0 && ansEl.hidden) ansHint.textContent = '提示都给完了，最后一步自己推一推；想好了重新作答，或者查看答案。';
+  };
+  nextHint.addEventListener('click', () => { if (shown < q.hints) { stepLis[shown].hidden = false; shown++; } syncHint(); });
+  syncHint();
   const setStatus = s => { rec[q.id] = s; store.save(rec); const [t, c] = statusText(q.id); qst.textContent = t; qst.className = 'qst ' + c; updateProgress(); };
   const openExp = () => { exp.hidden = false; peek.textContent = '收起解析'; };
-  const revealAns = () => { ansEl.hidden = false; showAns.hidden = true; ansHint.hidden = true; };
+  const revealAns = () => { ansEl.hidden = false; showAns.hidden = true; ansHint.hidden = true; stepLis.forEach(li => li.hidden = false); shown = q.hints; nextHint.hidden = true; hintH.firstChild.textContent = '完整推导 '; hintH.querySelector('small').hidden = true; };
   const lock = () => { locked = true; opts.forEach(b => { b.disabled = true; if (+b.dataset.o === q.ans) b.classList.add('right'); }); sub.disabled = true; };
   opts.forEach(b => b.addEventListener('click', () => {
     if (locked || b.disabled) return;
