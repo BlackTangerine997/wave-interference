@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>波的干涉与叠加 · 交互实验室与闯关题库</title>
+<style>
+:root{
+  --bg:#070d1a;--panel:#0f1a2e;--panel2:#15233f;--line:#1e2d49;--line2:#2b3e62;
+  --text:#e7eef9;--muted:#8da1c1;--dim:#62779a;
+  --cyan:#3fe0ee;--coral:#ff8a65;--gold:#ffd166;--green:#4ade80;--red:#fb7185;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:radial-gradient(1100px 560px at 75% -12%,#14284f 0%,transparent 62%),var(--bg);
+  color:var(--text);min-height:100vh;
+  font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+sub{font-size:.72em}
+button{font:inherit}
+button,summary,.sw,input[type=range],footer a{min-height:40px;scroll-margin-block:110px 72px}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,13,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1420px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#123a55,#3a1f2a);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2)}
+.brand h1{margin:0;font-size:18px;letter-spacing:.5px}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.tabs{margin-left:auto;display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.tab{border:0;background:transparent;color:var(--muted);padding:8px 18px;border-radius:10px;font-weight:600;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+main{max-width:1420px;margin:auto;padding:20px 24px 64px}
+.view[hidden]{display:none!important}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 40%),var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.pad{padding:16px 18px}
+summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;flex:none;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 5px;transition:transform .18s}
+details[open]>summary::after{transform:translateY(-2px) rotate(45deg)}
+summary:hover::after{border-color:var(--cyan)}
+.card-h{margin:-7px 0 3px}
+details:not([open])>.card-h{margin-bottom:-7px}
+.card-h h3{margin:0 auto 0 0;font-size:15px;letter-spacing:.3px}
+.params{position:relative}
+.params .card-h{margin-top:0;margin-bottom:0}
+.params .card-h::after{margin-left:auto}
+.transport{position:absolute;right:52px;top:16px}
+.tools,.hint-short{display:none}
+.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+/* ---------- Lab ---------- */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+@media (max-width:1060px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;overflow:hidden}
+.stage.compact .hint{position:static;border:none;border-radius:0;text-align:center}
+#quick{display:none}
+.compact #quick{display:flex;gap:2px 12px;flex-wrap:wrap;justify-content:center;padding:6px;font-size:13px}
+#field{display:block;width:100%;aspect-ratio:16/10;border-radius:var(--r) var(--r) 0 0;cursor:crosshair;touch-action:none;background:#0a1222}
+.hint{position:absolute;left:14px;top:12px;font-size:12.5px;color:#c9d6ee;background:rgba(7,13,26,.62);border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:999px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.cbar{display:flex;align-items:center;gap:8px}
+.cbar i{display:block;width:150px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e8624a,#5a2c2c 30%,#0a1222 50%,#1b6b78 70%,#3fe0ee 90%,#d8fbff)}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line svg{display:block}
+.legend-copy{margin-left:auto}
+.wave-card{margin-top:18px}
+#wave{display:block;width:100%;height:210px}
+.side{display:flex;flex-direction:column;gap:18px}
+.ctl{margin:8px 0}
+.ctl-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13.5px;color:var(--muted)}
+.ctl-h b{color:var(--text);font-weight:600;white-space:nowrap}
+input[type=range]{display:block;width:100%;accent-color:#3fe0ee;margin:0;cursor:pointer}
+.lam{display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px;margin:6px 0 4px;border-radius:12px;background:rgba(63,224,238,.07);border:1px solid rgba(63,224,238,.18)}
+.lam span{color:var(--muted);font-size:13px}
+.lam b{font-size:20px;color:var(--cyan)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:7px 13px;border-radius:10px;cursor:pointer;font-size:13.5px;transition:.15s}
+.btn:hover{border-color:#41598a;background:#1a2b4d}
+.btn.on{border-color:rgba(63,224,238,.6);background:rgba(63,224,238,.12);color:var(--cyan)}
+.btn.primary{background:linear-gradient(180deg,#2bc4d2,#1a9aab);border-color:transparent;color:#03141a;font-weight:700}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:#fecdd3;border-color:#5b2b3a;background:#2a1520}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none}
+.sw{position:relative;gap:8px}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw input:focus-visible+i{outline:2px solid var(--cyan);outline-offset:3px}
+.sw i{width:38px;height:22px;border-radius:11px;background:#24345a;position:relative;transition:.2s;flex:none}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#9fb1cf;transition:.2s}
+.sw input:checked+i{background:#1b8f9c}
+.sw input:checked+i::after{left:19px;background:#eafcff}
+.sep{height:1px;background:var(--line);margin:12px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:#1c2a46;color:var(--muted);white-space:nowrap}
+.pill.strong{background:rgba(63,224,238,.15);color:var(--cyan)}
+.pill.weak{background:rgba(255,138,101,.15);color:var(--coral)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:5px 12px;font-size:13.5px}
+.kv span{color:var(--muted)}
+.kv b{text-align:right;font-weight:600}
+.law{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;transition:.2s;background:rgba(255,255,255,.015)}
+.law .t{font-size:12.5px;color:var(--muted)}
+.law .f{font-size:15px;font-weight:600;margin-top:2px}
+.law.s.hit{border-color:rgba(63,224,238,.55);background:rgba(63,224,238,.08);box-shadow:0 0 0 3px rgba(63,224,238,.06)}
+.law.w.hit{border-color:rgba(255,138,101,.55);background:rgba(255,138,101,.08);box-shadow:0 0 0 3px rgba(255,138,101,.06)}
+.law.s .f{color:var(--cyan)} .law.w .f{color:var(--coral)}
+.facts{margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.facts li{padding:3px 0 3px 16px;position:relative}
+.facts li::before{content:"";position:absolute;left:3px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--dim)}
+.facts b{color:var(--text);font-weight:600}
+.warn{margin-top:10px;font-size:12.8px;color:#f6dca0;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.2);border-radius:10px;padding:8px 10px}
+/* ---------- Quiz ---------- */
+.qtop{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:18px 22px}
+.rules,#storageNote{flex-basis:100%;margin:0}
+.rules summary,#storageNote:empty{display:none}
+.rules p{margin:0}
+#storageNote{color:var(--gold);font-size:13px}
+.qprog{flex:1;min-width:260px}
+.qprog .big{font-size:22px;font-weight:700}
+.qprog .big em{font-style:normal;color:var(--cyan)}
+.bar{height:10px;border-radius:5px;background:#1a2742;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fb5c4,#3fe0ee);border-radius:5px;transition:width .5s}
+.stats{display:flex;gap:16px;font-size:12.8px;color:var(--muted)}
+.stats b{color:var(--text)}
+.dotc{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.qlist{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.q{padding:18px 20px}
+.q-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.qno{font-weight:700;font-size:15px;margin-right:4px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:#18284a;color:#a9bbdb}
+.lv{font-size:12px;padding:2px 9px;border-radius:999px}
+.lv.l1{background:rgba(74,222,128,.12);color:#86efac}
+.lv.l2{background:rgba(255,209,102,.12);color:#fde68a}
+.lv.l3{background:rgba(251,113,133,.12);color:#fda4af}
+.qst{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.qst.redo{color:var(--coral)} .qst.ok{color:var(--green)}
+.qbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;align-items:start}
+@media (max-width:900px){
+  .qbody{grid-template-columns:minmax(0,1fr);gap:12px}
+  .qbody>div:first-child{display:contents}
+  .fig{grid-row:2;width:100%;max-width:540px;justify-self:center}
+  .opts,.qact{margin-top:0}
+}
+.stem{font-size:15.5px;line-height:1.85}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--text);cursor:pointer;transition:.12s;line-height:1.6}
+.opt:hover:not(:disabled){border-color:#4a6496;background:rgba(255,255,255,.04)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#1b2a49;color:#b8c7e3;margin-top:1px}
+.opt.sel{border-color:rgba(63,224,238,.7);background:rgba(63,224,238,.08)}
+.opt.sel .k{background:#1b8f9c;color:#eafcff}
+.opt.right{border-color:rgba(74,222,128,.75);background:rgba(74,222,128,.09)}
+.opt.right .k{background:#16a34a;color:#fff}
+.opt.wrong{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.09)}
+.opt.wrong .k{background:#be123c;color:#fff}
+.opt:disabled{cursor:default}
+.qact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fb{font-size:14px;font-weight:600}
+.fb.ok{color:var(--green)} .fb.bad{color:var(--red)} .fb.peek{color:var(--gold)}
+.exp{margin-top:14px;border-top:1px dashed var(--line2);padding-top:12px}
+.exp h4{margin:0 0 6px;font-size:14px;color:#c9d6ee}
+.exp ol{margin:0;padding-left:22px}
+.exp li{margin:4px 0}
+.ans{font-size:14px;margin-bottom:8px}
+.ans b{color:var(--green)}
+.formula{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(63,224,238,.06);border:1px solid rgba(63,224,238,.2);font-size:14px}
+.formula span{color:var(--cyan);font-weight:700;margin-right:6px}
+.done{padding:40px 24px;text-align:center}
+.done h2{margin:0 0 6px}
+.qsvg{display:block;width:100%;height:auto;background:#0c1629;border:1px solid var(--line);border-radius:12px}
+.qsvg .t{fill:#d6e1f3;font-size:13px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:#0c1629;stroke-width:3.5px;stroke-linejoin:round}
+.qsvg .sm{font-size:12.2px;fill:#9fb1cf}
+.qsvg .tick{stroke-width:4.5px}
+.qsvg .key{fill:#0c1629;stroke:#2b3e62;stroke-width:1}
+.qsvg .b{font-weight:700}
+.qsvg .it{font-style:italic;font-weight:700;font-family:"Times New Roman","Microsoft YaHei",serif;font-size:15px}
+.qsvg .lab{fill:#ffe7a8;font-size:12.5px}
+.qsvg .cy{fill:var(--cyan)} .qsvg .co{fill:var(--coral)} .qsvg .go{fill:var(--gold)}
+.qsvg .crest{fill:none;stroke:#3fe0ee;stroke-width:1.3;opacity:.85}
+.qsvg .trough{fill:none;stroke:#ff8a65;stroke-width:1.3;stroke-dasharray:5 4;opacity:.85}
+.qsvg .ax{stroke:#8094b6;stroke-width:1.3;fill:none}
+.qsvg .grid{stroke:#1d2b46;stroke-width:1}
+.qsvg .guide{stroke:#3a4d72;stroke-width:1;stroke-dasharray:3 4;fill:none}
+.qsvg .ln{stroke:#c9d6ee;stroke-width:1.4;fill:none}
+.qsvg .lnc{stroke:#3fe0ee;stroke-width:1.6;fill:none}
+.qsvg .lnr{stroke:#ff8a65;stroke-width:1.6;fill:none}
+.qsvg .dash{stroke:#8ea2c4;stroke-width:1.2;stroke-dasharray:6 5;fill:none}
+.qsvg .w1{stroke:#3fe0ee;stroke-width:2.2;fill:none}
+.qsvg .w2{stroke:#ff8a65;stroke-width:2.2;fill:none}
+.qsvg .w3{stroke:#ffd166;stroke-width:2.6;fill:none}
+.qsvg .rope{stroke:#c9d6ee;stroke-width:2.4;fill:none;stroke-linecap:round}
+.qsvg .src{fill:#ffd166}
+.qsvg .srcring{fill:none;stroke:#ffd166;stroke-width:1.4;opacity:.45}
+.qsvg .pt{fill:#ffffff;stroke:#0c1629;stroke-width:1.5}
+.qsvg .spk{fill:#22355b;stroke:#8fb0e0;stroke-width:1.4}
+footer{max-width:1420px;margin:auto;padding:0 24px 40px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{display:inline-flex;align-items:center;color:var(--muted)}
+@media(max-width:720px){
+  main,.top-in{padding:10px 10px 16px}
+  .top-in{gap:6px;padding-block:6px}
+  .brand{width:100%;gap:9px;line-height:1.4}
+  .brand>div:last-child{min-width:0}
+  .logo{flex:none}
+  .brand h1{font-size:16px}
+  .brand p{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs{width:100%;padding:2px}
+  .tab{flex:1;padding:5px}
+  .lab{gap:12px}
+  .stack,.side{display:contents}
+  .wave-card{order:1;margin:0}
+  #principle{order:2}
+  #field{aspect-ratio:1;border-radius:0}
+  .stage .hint{position:static;border:none;border-radius:0;text-align:center}
+  .hint-long,.transport{display:none}
+  .hint-short{display:inline}
+  .legend{padding:8px 12px;justify-content:center}
+  .cbar i{width:54px}
+  .lg-line svg{width:20px}
+  .legend-copy{margin:0;text-align:center;text-wrap:balance}
+  .legend-copy span{display:block}
+  .tools{display:grid;position:sticky;bottom:0;z-index:10;grid-template-columns:repeat(4,1fr);gap:6px;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom));margin:12px -10px 0;
+    border-top:1px solid var(--line2);background:rgba(7,13,26,.94);backdrop-filter:blur(12px)}
+  .tools .btn{padding:6px 4px;font-weight:600}
+  #wave{height:180px}
+  .wave-card[open] summary{display:grid;grid-template-columns:1fr auto;row-gap:0;padding-block:5px}
+  .wave-card[open] summary::after{grid-area:1/2/3/3}
+  .wave-card:not([open]) .note{display:none}
+  .q,.qtop,.pad{padding:12px}
+  .params .card-h{margin-top:-7px;margin-bottom:3px}
+  .params details:not([open])>.card-h{margin-bottom:-7px}
+  .qtop{gap:10px}
+  .qtop .row{width:100%}
+  .qtop button{flex:auto;padding-inline:6px}
+  .rules summary{display:flex;justify-content:space-between;color:var(--text);font-weight:600}
+  .rules{border-top:1px solid var(--line);margin-bottom:-6px}
+  .rules[open]{margin-bottom:0}
+  .qprog{min-width:0;flex-basis:100%}
+  .legend,.stats{gap:4px 10px;flex-wrap:wrap}
+  .qbody .opts,.qbody .qact{margin-top:0}
+  .ctl-h,.kv{font-size:13px}
+  .kv{gap:5px 6px}
+}
+@media(max-width:520px){
+  .qsvg .t{font-size:16px}
+  .qsvg .sm{font-size:15.6px}
+  .qsvg .it{font-size:17px}
+  .qsvg .lab{font-size:15.6px}
+  .qbody .fig{width:calc(100% + 12px)}
+}
+@media(max-width:340px){
+  .qbody .fig{width:calc(100% + 28px)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8094b6"/></marker>
+    <marker id="ahc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fe0ee"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a65"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3" fill="none" stroke="#3fe0ee" stroke-width="1.6"/><circle cx="8" cy="12" r="7" fill="none" stroke="#3fe0ee" stroke-width="1.2" opacity=".5"/><circle cx="16" cy="12" r="3" fill="none" stroke="#ff8a65" stroke-width="1.6"/><circle cx="16" cy="12" r="7" fill="none" stroke="#ff8a65" stroke-width="1.2" opacity=".5"/></svg></div>
+      <div>
+        <h1>波的干涉与叠加</h1>
+        <p>人教版 · 选择性必修 第一册 · 第三章 机械波 · <span>第 4 节 波的干涉</span></p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-view="lab" role="tab">交互实验室</button>
+      <button class="tab" data-view="quiz" role="tab">图文闯关题库</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= Tab 1 : Lab ================= -->
+<section class="view" id="v-lab">
+  <div class="lab">
+    <div class="stack">
+      <div class="card stage">
+        <div class="hint"><span class="hint-long">① 拖动黄色波源 S₁、S₂　② 点一下画面，放下测点 P</span><span class="hint-short">拖黄点 S₁ S₂ · 点画面放测点 P</span></div>
+        <canvas id="field" aria-label="两列波的干涉图样"></canvas>
+        <div id="quick"></div>
+        <div class="legend">
+          <span class="cbar">波谷<i></i>波峰</span>
+          <span class="lg-line"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#fff" stroke-opacity=".85" stroke-width="2"/></svg>振动加强线</span>
+          <span class="lg-line"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#ffd166" stroke-width="2" stroke-dasharray="6 5"/></svg>振动减弱线</span>
+          <span class="legend-copy">青色亮纹是此刻的波峰，橙色是波谷。<span>白实线上振动最强，黄虚线上几乎不动。</span></span>
+        </div>
+      </div>
+      <details class="card wave-card pad" open>
+        <summary class="card-h"><h3>测点 P 的振动图像（y–t，随时间滚动）</h3><span class="note" style="margin:0">右端为“此刻”，同一纵轴比例</span></summary>
+        <canvas id="wave" aria-label="测点 P 的两个分振动和合振动"></canvas>
+      </details>
+    </div>
+
+    <aside class="side">
+      <div class="card pad params">
+        <div class="row transport"><button class="btn" id="bPlay" data-action="play">暂停</button><button class="btn" id="bReset" data-action="reset">重置</button></div>
+        <details open>
+        <summary class="card-h"><h3>参数控制</h3></summary>
+        <div class="ctl">
+          <label class="ctl-h" for="sF"><span>波源频率 <i>f</i></span><b id="oF"></b></label>
+          <input type="range" id="sF" min="0.5" max="2" step="0.1">
+        </div>
+        <div class="ctl">
+          <label class="ctl-h" for="sV"><span>波速 <i>v</i></span><b id="oV"></b></label>
+          <input type="range" id="sV" min="3" max="12" step="0.5">
+        </div>
+        <div class="lam"><span>波长 λ = v / f</span><b id="oL"></b></div>
+        <div class="ctl">
+          <label class="ctl-h" for="sD"><span>波源间距 <i>d</i></span><b id="oD"></b></label>
+          <input type="range" id="sD" min="3" max="40" step="0.1">
+        </div>
+        <div class="ctl">
+          <label class="ctl-h" for="sP"><span>两波源的起振步调差 Δφ<wbr>（S₂ 比 S₁ 超前）</span><b id="oP"></b></label>
+          <input type="range" id="sP" min="0" max="24" step="1">
+          <div class="row" style="margin-top:8px">
+            <button class="btn" id="bIn" data-action="in">同相 Δφ = 0</button>
+            <button class="btn" id="bAnti" data-action="anti">反相 Δφ = π</button>
+          </div>
+        </div>
+        <div class="sep"></div>
+        <label class="sw">显示加强线（实线）/ 减弱线（虚线）<input type="checkbox" id="cLines" checked><i></i></label>
+        <label class="sw">测点 P 自动吸到最近的加强线 / 减弱线上<input type="checkbox" id="cSnap" checked><i></i></label>
+        </details>
+      </div>
+
+      <details class="card pad" id="readings" open>
+        <summary class="card-h"><h3>测点 P 读数</h3><span class="pill" id="pV">未放置</span></summary>
+        <div class="kv">
+          <span>PS₁</span><b id="kR1">—</b>
+          <span>PS₂</span><b id="kR2">—</b>
+          <span>波程差 Δx = |PS₁ − PS₂|</span><b id="kDx">—</b>
+          <span>Δx 是几个波长</span><b id="kRat">—</b>
+          <span>两列波在 P 点的步调差（相位差）</span><b id="kPh">—</b>
+          <span>P 点振动的幅度（合振幅）</span><b id="kAmp">—</b>
+        </div>
+        <p class="note" id="pExp">在画布上点击任意一点，放置测点 P。</p>
+      </details>
+
+      <details class="card pad" id="principle" open>
+        <summary class="card-h"><h3>底层原理</h3><span class="pill" id="mode">同相波源</span></summary>
+        <div class="law s" id="lawS"><div class="t">振动加强点（振幅 A₁ + A₂）</div><div class="f" id="fS"></div></div>
+        <div class="law w" id="lawW"><div class="t">振动减弱点（振幅 |A₁ − A₂|）</div><div class="f" id="fW"></div></div>
+        <ul class="facts" id="facts"></ul>
+        <div class="warn">易错：加强点只是<b>振幅</b>最大，位移仍在 −2A ~ 2A 之间周期性变化，某些时刻位移为零；加强、减弱的位置是稳定的，不会随时间交替。</div>
+      </details>
+    </aside>
+  </div>
+  <div class="tools" role="group" aria-label="实验快捷操作">
+    <button class="btn" data-action="play">暂停</button>
+    <button class="btn" data-action="in">同相</button>
+    <button class="btn" data-action="anti">反相</button>
+    <button class="btn" data-action="reset">重置</button>
+  </div>
+</section>
+
+<!-- ================= Tab 2 : Quiz ================= -->
+<section class="view" id="v-quiz" hidden>
+  <div class="card qtop">
+    <div class="qprog">
+      <div class="big">已攻克 <em id="qOk">0</em> / <span id="qAll">0</span> 题</div>
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="stats">
+        <span><i class="dotc" style="background:var(--green)"></i>已做对 <b id="sOk">0</b></span>
+        <span><i class="dotc" style="background:var(--coral)"></i>待重做 <b id="sRe">0</b></span>
+        <span><i class="dotc" style="background:var(--dim)"></i>未做 <b id="sNo">0</b></span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="bNew">换一组题目</button>
+      <button class="btn danger" id="bClear">重置全部做题记录</button>
+    </div>
+    <details class="rules note" open>
+      <summary>规则说明</summary>
+      <p>每组最多 5 道，没做过和做错的题优先出现，做对的题不再出现。提交前看了解析的题，下次还会再考你。</p>
+    </details>
+    <p id="storageNote" role="status"></p>
+  </div>
+  <div class="qlist" id="qList"></div>
+</section>
+</main>
+
+<footer>
+  <span>波的干涉与叠加 · 单文件离线可用 · 做题记录仅保存在本机浏览器</span>
+  <a href="https://wanzhipeng1995.github.io/ms12-ternary-phase-diagrams/courses/">← 返回课程导航</a>
+</footer>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const PI = Math.PI, TAU = 2 * Math.PI;
+
+/* =========================================================
+   Tabs
+   ========================================================= */
+let currentView = 'lab';
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  currentView = b.dataset.view;
+  $('#v-lab').hidden = currentView !== 'lab';
+  $('#v-quiz').hidden = currentView !== 'quiz';
+  window.scrollTo(0, 0);
+  if (currentView === 'lab') requestAnimationFrame(layout);
+}));
+
+/* =========================================================
+   Tab 1 : interference lab
+   ========================================================= */
+const phone = matchMedia('(max-width:720px)');
+function panelDefaults() {
+  $('#principle').open = $('.rules').open = !phone.matches;
+}
+panelDefaults();
+phone.addEventListener('change', panelDefaults);
+let FW = 60; // cm, allow 40 cm between the sources plus two 0.8 cm margins
+const DEF = { f: 1, v: 6, d: 18, ph: 0 };
+const st = { f: 1, v: 6, d: 18, ph: 0, lines: true, snap: true, play: true, t: 0, s1: null, s2: null, P: null };
+const lam = () => st.v / st.f;
+const dphi = () => st.ph * PI / 12;
+
+const cv = $('#field'), ctx = cv.getContext('2d');
+const wv = $('#wave'), wctx = wv.getContext('2d');
+const wavePanel = wv.parentElement;
+wavePanel.addEventListener('toggle', () => { if (wavePanel.open) { layout(); redraw = true; } });
+const off = document.createElement('canvas'), octx = off.getContext('2d');
+let cssW = 0, cssH = 0, dpr = 1, scale = 1, FH = 37.5;
+let gw = 0, gh = 0, img = null, buf = null, Csum = null, Ssum = null, dirty = true;
+let wW = 0, wH = 0;
+
+// colour lookup table: trough (deep coral) -> background -> crest (cyan, highlight)
+const LUT = new Uint32Array(256);
+(function () {
+  const bg = [10, 18, 34], cy = [63, 224, 238], co = [226, 96, 70];
+  for (let i = 0; i < 256; i++) {
+    const s = i / 255 * 2 - 1, a = Math.pow(Math.abs(s), 1.15);
+    let c;
+    if (s >= 0) {
+      c = bg.map((v, k) => v + (cy[k] - v) * a);
+      if (a > 0.78) { const w = (a - 0.78) / 0.22 * 0.5; c = c.map(v => v + (255 - v) * w); }
+    } else {
+      c = bg.map((v, k) => v + (co[k] - v) * a * 0.92);
+    }
+    LUT[i] = (255 << 24 | (c[2] | 0) << 16 | (c[1] | 0) << 8 | (c[0] | 0)) >>> 0;
+  }
+})();
+
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clampPt = p => ({ x: Math.min(FW - 0.8, Math.max(0.8, p.x)), y: Math.min(FH - 0.8, Math.max(0.8, p.y)) });
+
+function placeSources(mid, ux, uy, d) {
+  // A vertical pair may need to tilt to fit the requested separation.
+  if (Math.abs(uy) * d > FH - 1.6) {
+    uy = Math.sign(uy) * (FH - 1.6) / d;
+    ux = Math.sign(ux || 1) * Math.sqrt(1 - uy * uy);
+  }
+  let s1 = { x: mid.x - ux * d / 2, y: mid.y - uy * d / 2 }, s2 = { x: mid.x + ux * d / 2, y: mid.y + uy * d / 2 };
+  // shift inward if outside the field
+  const xs = [s1.x, s2.x], ys = [s1.y, s2.y];
+  let dx = 0, dy = 0;
+  if (Math.min(...xs) < 0.8) dx = 0.8 - Math.min(...xs); else if (Math.max(...xs) > FW - 0.8) dx = FW - 0.8 - Math.max(...xs);
+  if (Math.min(...ys) < 0.8) dy = 0.8 - Math.min(...ys); else if (Math.max(...ys) > FH - 0.8) dy = FH - 0.8 - Math.max(...ys);
+  st.s1 = clampPt({ x: s1.x + dx, y: s1.y + dy });
+  st.s2 = clampPt({ x: s2.x + dx, y: s2.y + dy });
+}
+
+function resetAll() {
+  Object.assign(st, DEF, { lines: true, snap: true, play: true, t: 0 });
+  if (phone.matches) st.d = 14;
+  placeSources({ x: FW / 2, y: FH * 0.62 }, 1, 0, st.d);
+  st.P = snapP(clampPt({ x: FW / 2 + 7, y: FH * (0.62 - 13/37.5) }), true);
+  refresh();
+}
+
+function layout() {
+  const r = cv.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10) return;
+  const wr = wv.getBoundingClientRect(), pixelRatio = window.devicePixelRatio || 1;
+  if (r.width === cssW && r.height === cssH && wW === wr.width && wH === wr.height && dpr === pixelRatio) return;
+  const oldW = FW, oldH = FH;
+  cssW = r.width; cssH = r.height;
+  FW = phone.matches ? 42 : 60;
+  cv.parentElement.classList.toggle('compact', cssW < 650 || phone.matches);
+  dpr = pixelRatio;
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+  scale = cssW / FW; FH = cssH / scale;
+  // Keep at least ten samples per shortest wavelength even on narrow phones.
+  gw = Math.max(400, Math.round(cssW / 2)); gh = Math.round(gw * FH / FW);
+  off.width = gw; off.height = gh;
+  img = octx.createImageData(gw, gh); buf = new Uint32Array(img.data.buffer);
+  Csum = new Float32Array(gw * gh); Ssum = new Float32Array(gw * gh);
+  wW = wr.width; wH = wr.height;
+  wv.width = Math.round(wW * dpr); wv.height = Math.round(wH * dpr);
+  if (!st.s1) resetAll();
+  else {
+    if (oldW !== FW || Math.abs(oldH - FH) > .01) {
+      // Translate the experiment as a unit when changing aspect ratio. Keep d in cm.
+      const {s1, s2, d, P} = st, x = (s1.x + s2.x)/2, y = (s1.y + s2.y)/2;
+      placeSources({x: x * FW/oldW, y: y * FH/oldH}, (s2.x-s1.x)/d, (s2.y-s1.y)/d, d);
+      if (P) st.P = clampPt({x: P.x + (st.s1.x + st.s2.x)/2 - x, y: P.y + (st.s1.y + st.s2.y)/2 - y});
+    }
+    refresh();
+  }
+  dirty = true;
+}
+
+function recompute() {
+  const k = TAU / lam(), ph = dphi(), s1 = st.s1, s2 = st.s2;
+  let i = 0;
+  for (let j = 0; j < gh; j++) {
+    const y = (j + 0.5) / gh * FH;
+    for (let n = 0; n < gw; n++, i++) {
+      const x = (n + 0.5) / gw * FW;
+      const p1 = k * Math.hypot(x - s1.x, y - s1.y);
+      const p2 = k * Math.hypot(x - s2.x, y - s2.y) - ph;
+      // y1 + y2 = sin(wt)(cos p1 + cos p2) - cos(wt)(sin p1 + sin p2)
+      Csum[i] = Math.cos(p1) + Math.cos(p2);
+      Ssum[i] = Math.sin(p1) + Math.sin(p2);
+    }
+  }
+  dirty = false;
+}
+
+function drawField() {
+  if (dirty) recompute();
+  const w = TAU * st.f * st.t, sw = Math.sin(w), cw = Math.cos(w);
+  for (let i = 0, N = gw * gh; i < N; i++) {
+    let v = ((sw * Csum[i] - cw * Ssum[i]) + 2) * 63.75;
+    v = v < 0 ? 0 : v > 255 ? 255 : v;
+    buf[i] = LUT[v | 0];
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(off, 0, 0, cssW, cssH);
+}
+
+// path difference values r1 - r2 that are constructive / destructive
+function lineValues() {
+  const L = lam(), o = st.ph / 24, d = dist(st.s1, st.s2);
+  const S = [], W = [];
+  const nmax = Math.ceil(d / L) + 2;
+  for (let n = -nmax; n <= nmax; n++) {
+    const Dc = (n - o) * L, Dd = (n + 0.5 - o) * L;
+    if (Math.abs(Dc) <= d + 1e-9) S.push(Dc);
+    if (Math.abs(Dd) <= d + 1e-9) W.push(Dd);
+  }
+  return { S, W };
+}
+
+// Parameter u runs from -1 to 1. At |D| = d the locus is an outward ray.
+function locus(D) {
+  const { s1, s2 } = st, d = dist(s1, s2);
+  const ux = (s2.x - s1.x) / d, uy = (s2.y - s1.y) / d;
+  const mx = (s1.x + s2.x) / 2, my = (s1.y + s2.y) / 2;
+  const world = (x, y) => ({ x: mx + ux * x - uy * y, y: my + uy * x + ux * y });
+  const R = Math.hypot(FW, FH);
+  if (Math.abs(D) >= d - 1e-9) return u => world(Math.sign(D) * (d / 2 + R * (u + 1) / 2), 0);
+  if (!D) return u => world(0, R * u);
+  const a = D / 2, b = Math.sqrt((d / 2) ** 2 - a * a), T = Math.asinh(R / b);
+  return u => world(a * Math.cosh(T * u), b * Math.sinh(T * u));
+}
+
+function hyperPath(D) {
+  const at = locus(D), path = new Path2D();
+  for (let i = 0; i <= 260; i++) {
+    const p = at(i / 130 - 1);
+    path.lineTo(p.x * scale, p.y * scale);
+  }
+  return path;
+}
+let paths = null, redraw = true;
+
+let occupied = [];
+function fits(x, y, w, h) {
+  return x >= 3 && x + w <= cssW - 3 && y >= 3 && y + h <= cssH - 3 &&
+    !occupied.some(([l,t,r,b]) => x < r && x + w > l && y < b && y + h > t);
+}
+// Reserve point names before the larger readouts, including at the field edges.
+function pointLabel(p, probe = false) {
+  const X = p.x * scale, Y = p.y * scale;
+  const offsets = probe ? [[19,-25],[-19,-25],[19,25],[-19,25]] : [];
+  for (const [dx,dy] of [...offsets,[0,21],[0,-21],[24,0],[-24,0],[22,20],[-22,20],[22,-20],[-22,-20],[0,43],[0,-43],[44,0],[-44,0]]) {
+    const x = Math.max(14, Math.min(cssW - 14, X + dx)), y = Math.max(13, Math.min(cssH - 13, Y + dy));
+    if (!fits(x-10,y-9,20,18)) continue;
+    occupied.push([x-11,y-10,x+11,y+10]);
+    return {x,y};
+  }
+}
+function drawName(name, pos) {
+  if (!pos) return;
+  ctx.save();
+  ctx.font = (name === 'P' ? 'italic ' : '') + '700 15px "Times New Roman","Microsoft YaHei",serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#071020'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.strokeText(name, pos.x, pos.y);
+  ctx.fillStyle = '#fff'; ctx.fillText(name, pos.x, pos.y);
+  ctx.restore();
+}
+function pill(text, x, y, color, align = 'center') {
+  ctx.font = '600 12px "PingFang SC","Microsoft YaHei",sans-serif';
+  const w = ctx.measureText(text).width + 14, h = 20;
+  const clampX = left => Math.max(4, Math.min(cssW - w - 4, left));
+  const columns = align === 'center' ? [clampX(x - w / 2)] :
+    [clampX(x), clampX(x - w - 32), clampX(x + w/2), clampX(x - 1.5*w - 32)];
+  let X, Y;
+  for (const offset of [0, -24, 24, -48, 48, -72, 72, -96, 96, -120, 120]) {
+    const top = y - h / 2 + offset;
+    X = columns.find(left => fits(left, top, w, h));
+    if (X !== undefined) { Y = top; break; }
+  }
+  if (Y === undefined) return;
+  occupied.push([X - 2, Y - 2, X + w + 2, Y + h + 2]);
+  ctx.fillStyle = 'rgba(7,13,26,.82)';
+  ctx.beginPath(); ctx.roundRect(X, Y, w, h, 10); ctx.fill();
+  ctx.strokeStyle = color; ctx.globalAlpha = .55; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, X + 7, Y + h / 2 + 0.5);
+}
+
+function drawOverlay() {
+  const s1 = st.s1, s2 = st.s2, S = scale;
+  occupied = [s1, s2, st.P].map((p,i) => {
+    const r = i === 2 ? 15 : 11;
+    return [p.x*S-r, p.y*S-r, p.x*S+r, p.y*S+r];
+  });
+  if (!cv.parentElement.classList.contains('compact')) occupied.push([0, 0, 360, 46]);
+  const name1 = pointLabel(s1), name2 = pointLabel(s2), nameP = pointLabel(st.P, true);
+  const L = lam() * S, barW = Math.max(98, L+4);
+  const bar = [[14,cssH-47],[cssW-barW-14,cssH-47],[14,10],[cssW-barW-14,10]]
+    .find(([x,y]) => fits(x,y,barW,38));
+  if (bar) occupied.push([bar[0],bar[1],bar[0]+barW,bar[1]+38]);
+  // segment S1S2
+  ctx.save();
+  ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(s1.x * S, s1.y * S); ctx.lineTo(s2.x * S, s2.y * S); ctx.stroke();
+  ctx.restore();
+  if (st.lines) {
+    const { S: sv, W: wvv } = lineValues();
+    if (!paths) paths = { strong: sv.map(hyperPath), weak: wvv.map(hyperPath) };
+    ctx.save(); ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(255,255,255,.82)'; ctx.setLineDash([]);
+    paths.strong.forEach(path => ctx.stroke(path));
+    ctx.strokeStyle = 'rgba(255,209,102,.95)'; ctx.setLineDash([7, 6]);
+    paths.weak.forEach(path => ctx.stroke(path));
+    ctx.restore();
+    // where the lines cross the segment
+    const d = dist(s1, s2), ux = (s2.x - s1.x) / d, uy = (s2.y - s1.y) / d, mx = (s1.x + s2.x) / 2, my = (s1.y + s2.y) / 2;
+    sv.forEach(D => { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc((mx + ux * D / 2) * S, (my + uy * D / 2) * S, 2.6, 0, TAU); ctx.fill(); });
+    wvv.forEach(D => { ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc((mx + ux * D / 2) * S, (my + uy * D / 2) * S, 2.6, 0, TAU); ctx.fill(); });
+  }
+  if (st.P) drawProbe();
+  // d label
+  {
+    const d = dist(s1, s2), mx = (s1.x + s2.x) / 2 * S, my = (s1.y + s2.y) / 2 * S;
+    const nx = -(s2.y - s1.y) / d, ny = (s2.x - s1.x) / d;
+    const offset = phone.matches ? 43 : 22;
+    pill(`d = ${d.toFixed(1)} cm`, mx + nx * offset, my + ny * offset, '#c9d6ee');
+  }
+  drawSource(s1, 0);
+  drawSource(s2, dphi());
+  drawName('S₁', name1); drawName('S₂', name2); drawName('P', nameP);
+  // wavelength scale bar
+  if (!bar) return;
+  const x0 = bar[0] + 2, y0 = bar[1] + 29;
+  ctx.save();
+  ctx.shadowColor = '#070d1a'; ctx.shadowBlur = 4;
+  ctx.strokeStyle = '#e7eef9'; ctx.lineWidth = 2; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + L, y0); ctx.moveTo(x0, y0 - 5); ctx.lineTo(x0, y0 + 5); ctx.moveTo(x0 + L, y0 - 5); ctx.lineTo(x0 + L, y0 + 5); ctx.stroke();
+  ctx.fillStyle = '#e7eef9'; ctx.font = '600 12px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  const label = `λ = ${lam().toFixed(2)} cm`;
+  ctx.strokeStyle = '#070d1a'; ctx.lineWidth = 2.5; ctx.strokeText(label, x0, y0 - 8);
+  ctx.fillText(label, x0, y0 - 8);
+  ctx.restore();
+}
+
+function drawSource(p, phase) {
+  const X = p.x * scale, Y = p.y * scale, w = TAU * st.f * st.t + phase;
+  const r = 9 + 2.5 * Math.sin(w);
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,209,102,.18)'; ctx.beginPath(); ctx.arc(X, Y, r + 6, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffd166'; ctx.strokeStyle = '#2a1d00'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(X, Y, 8, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function probeInfo() {
+  const P = st.P, r1 = dist(P, st.s1), r2 = dist(P, st.s2), L = lam();
+  const D = r1 - r2, Phi = TAU * D / L + dphi();
+  let pn = ((Phi / PI) % 2 + 2) % 2; if (pn > 1) pn -= 2;          // phase difference in units of pi, (-1,1]
+  const amp = 2 * Math.abs(Math.cos(Phi / 2));
+  const verdict = Math.abs(pn) < 1e-7 ? 'strong' : Math.abs(pn) > 1 - 1e-7 ? 'weak' : 'mid';
+  const ampText = verdict === 'mid' && amp < .005 ? '< 0.01' :
+    verdict === 'mid' && amp >= 1.995 ? '> 1.99' : amp.toFixed(2);
+  return { r1, r2, D, dx: Math.abs(D), ratio: Math.abs(D) / L, pn, amp, ampText, verdict };
+}
+
+function drawProbe() {
+  const P = st.P, S = scale, X = P.x * S, Y = P.y * S, info = probeInfo();
+  ctx.save(); ctx.lineWidth = 1.8;
+  [[st.s1, '#3fe0ee'], [st.s2, '#ff8a65']].forEach(([s, c]) => {
+    ctx.strokeStyle = c; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(s.x * S, s.y * S); ctx.stroke();
+  });
+  ctx.restore();
+  // probe marker
+  ctx.save();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(7,13,26,.55)';
+  ctx.beginPath(); ctx.arc(X, Y, 9, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X - 14, Y); ctx.lineTo(X - 4, Y); ctx.moveTo(X + 4, Y); ctx.lineTo(X + 14, Y);
+  ctx.moveTo(X, Y - 14); ctx.lineTo(X, Y - 4); ctx.moveTo(X, Y + 4); ctx.lineTo(X, Y + 14); ctx.stroke();
+  ctx.restore();
+  const vt = info.verdict === 'strong' ? ['振动加强点', '#3fe0ee'] : info.verdict === 'weak' ? ['振动减弱点', '#ff8a65'] : ['一般点', '#c9d6ee'];
+  pill(`${vt[0]} · 振幅 ${info.ampText}A`, X + 16, Y + 30, vt[1], 'left');
+  if (!cv.parentElement.classList.contains('compact')) {
+    pill(`PS₁ = ${info.r1.toFixed(2)} cm`, (P.x+st.s1.x)/2*S, (P.y+st.s1.y)/2*S, '#3fe0ee');
+    pill(`PS₂ = ${info.r2.toFixed(2)} cm`, (P.x+st.s2.x)/2*S, (P.y+st.s2.y)/2*S, '#ff8a65');
+  }
+}
+
+/* ---- y-t strip chart for the probe ---- */
+function drawWave() {
+  if (!wavePanel.open || !wW || !wH) return;
+  const W = wW, H = wH;
+  wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  wctx.clearRect(0, 0, W, H);
+  const font = s => `${s} "PingFang SC","Microsoft YaHei",sans-serif`;
+  if (!st.P) {
+    wctx.fillStyle = '#8da1c1'; wctx.font = font('14px'); wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
+    wctx.fillText('在上方画布中点击放置测点 P，这里会画出它的振动图像', W / 2, H / 2); return;
+  }
+  const small = phone.matches;
+  const left = small ? 72 : 112, right = W - (small ? 28 : 16), top = 6, bottom = H - 24, lh = (bottom - top) / 3;
+  const k = TAU / lam(), w = TAU * st.f, ph = dphi();
+  const r1 = dist(st.P, st.s1), r2 = dist(st.P, st.s2);
+  const Tw = 3 / st.f, t0 = st.t - Tw, A = lh * 0.21;
+  const f1 = t => Math.sin(w * t - k * r1), f2 = t => Math.sin(w * t - k * r2 + ph);
+  const lanes = [
+    { name: 'S₁ 单独', col: '#3fe0ee', fn: f1, lw: 2 },
+    { name: 'S₂ 单独', col: '#ff8a65', fn: f2, lw: 2 },
+    { name: '叠加 y₁ + y₂', col: '#ffd166', fn: t => f1(t) + f2(t), lw: 2.6 },
+  ];
+  lanes.forEach((ln, i) => {
+    const yc = top + lh * (i + 0.5);
+    if (i) { wctx.strokeStyle = '#1e2d49'; wctx.lineWidth = 1; wctx.beginPath(); wctx.moveTo(8, top + lh * i); wctx.lineTo(right, top + lh * i); wctx.stroke(); }
+    // guides at +-A and +-2A
+    wctx.save(); wctx.setLineDash([3, 5]); wctx.lineWidth = 1;
+    [[A, '#2b3e62'], [-A, '#2b3e62'], [2 * A, '#3a4d72'], [-2 * A, '#3a4d72']].forEach(([o, c]) => {
+      wctx.strokeStyle = c; wctx.beginPath(); wctx.moveTo(left, yc - o); wctx.lineTo(right, yc - o); wctx.stroke();
+    });
+    wctx.restore();
+    wctx.strokeStyle = '#4d6290'; wctx.lineWidth = 1; wctx.beginPath(); wctx.moveTo(left, yc); wctx.lineTo(right, yc); wctx.stroke();
+    wctx.fillStyle = '#8da1c1'; wctx.font = font('10.5px'); wctx.textAlign = 'right'; wctx.textBaseline = 'middle';
+    const tickX = small ? W - 1 : left - 5;
+    wctx.fillText('0', tickX, yc);
+    if (i === 2) { wctx.fillText('2A', tickX, yc - 2 * A); wctx.fillText('−2A', tickX, yc + 2 * A); }
+    if (!small || i < 2) { wctx.fillText('A', tickX, yc - A); wctx.fillText('−A', tickX, yc + A); }
+    // curve
+    wctx.strokeStyle = ln.col; wctx.lineWidth = ln.lw; wctx.lineJoin = 'round';
+    wctx.beginPath();
+    const N = 320;
+    for (let n = 0; n <= N; n++) {
+      const t = t0 + Tw * n / N, X = left + (right - left) * n / N, Y = yc - ln.fn(t) * A;
+      n ? wctx.lineTo(X, Y) : wctx.moveTo(X, Y);
+    }
+    wctx.stroke();
+    const yv = ln.fn(st.t);
+    wctx.fillStyle = ln.col; wctx.beginPath(); wctx.arc(right, yc - yv * A, 4, 0, TAU); wctx.fill();
+    wctx.textAlign = 'left'; wctx.font = font(small ? '600 11px' : '600 12.5px'); wctx.fillStyle = ln.col;
+    wctx.fillText(ln.name, small ? 2 : 10, yc - 8);
+    wctx.font = font(small ? '11px' : '11.5px'); wctx.fillStyle = '#8da1c1';
+    const sign = Math.abs(yv) < .005 ? '' : yv > 0 ? '+' : '−';
+    wctx.fillText(`y = ${sign + Math.abs(yv).toFixed(2)}A`, small ? 2 : 10, yc + 9);
+  });
+  // time axis
+  wctx.fillStyle = '#62779a'; wctx.font = font('11px'); wctx.textAlign = 'center'; wctx.textBaseline = 'top';
+  ['−3T', '−2T', '−T', '此刻'].forEach((s, i) => {
+    const X = left + (right - left) * i / 3;
+    wctx.strokeStyle = '#2b3e62'; wctx.beginPath(); wctx.moveTo(X, bottom); wctx.lineTo(X, bottom + 4); wctx.stroke();
+    wctx.fillText(s, Math.min(X, right - 12), bottom + 6);
+  });
+}
+
+/* ---- probe snapping ---- */
+function snapP(P, force = false) {
+  if (!st.snap && !force) return P;
+  const { S, W } = lineValues();
+  const D = dist(P, st.s1) - dist(P, st.s2);
+  let best = P, radius = force ? Infinity : 14 / scale;
+  for (const target of S.concat(W)) {
+    // A move of r can change the signed path difference by at most 2r.
+    if (Math.abs(target - D) > 2 * radius) continue;
+    const at = locus(target);
+    const error = u => {
+      const p = at(u);
+      return dist(p, clampPt(p)) < 1e-9 ? dist(p, P) : Infinity;
+    };
+    // Bracket the closest visible point, then refine on the exact curve.
+    let u = 0, min = Infinity;
+    for (let i = -128; i <= 128; i++) {
+      const e = error(i / 128);
+      if (e < min) { min = e; u = i / 128; }
+    }
+    if (!Number.isFinite(min)) continue;
+    let lo = Math.max(-1, u - 1 / 128), hi = Math.min(1, u + 1 / 128);
+    for (let i = 0; i < 32; i++) {
+      const a = (2 * lo + hi) / 3, b = (lo + 2 * hi) / 3;
+      if (error(a) < error(b)) hi = b; else lo = a;
+    }
+    for (const t of [u, (lo + hi) / 2]) {
+      const e = error(t);
+      if (e < radius) { best = at(t); radius = e; }
+    }
+  }
+  return best;
+}
+
+/* ---- read-outs & principle card ---- */
+function fracPi(k) {
+  if (k === 0) return '0';
+  const g = (a, b) => b ? g(b, a % b) : a;
+  const dd = 12 / g(k, 12);
+  const num = k / g(k, 12);
+  return (num === 1 ? '' : num) + 'π' + (dd === 1 ? '' : '/' + dd);
+}
+const fmtNum = (x, n = 2) => (Math.abs(x) < 5e-3 ? 0 : x).toFixed(n);
+
+function updateReadout() {
+  redraw = true;
+  const pV = $('#pV');
+  $('#lawS').classList.remove('hit'); $('#lawW').classList.remove('hit');
+  if (!st.P) { pV.textContent = '未放置'; pV.className = 'pill'; return; }
+  const I = probeInfo();
+  $('#kR1').textContent = I.r1.toFixed(2) + ' cm';
+  $('#kR2').textContent = I.r2.toFixed(2) + ' cm';
+  $('#kDx').textContent = I.dx.toFixed(2) + ' cm';
+  $('#kRat').textContent = `Δx ≈ ${I.ratio.toFixed(2)} λ`;
+  $('#kPh').textContent = `${I.verdict === 'mid' ? '≈ ' : ''}${fmtNum(Math.abs(I.pn))}π`;
+  $('#kAmp').textContent = `${I.ampText} A`;
+  const mode = st.ph % 24 === 0 ? 'in' : st.ph === 12 ? 'anti' : 'gen';
+  const nInt = Math.round(I.ratio), nHalf = Math.round(I.ratio - 0.5) + 0.5;
+  let rel;
+  if (I.verdict === 'mid') rel = `Δx ≈ ${I.ratio.toFixed(3)}λ，未落在加强线或减弱线上`;
+  else if (Math.abs(I.ratio - nInt) < 1e-7) rel = `Δx = ${nInt}λ，是波长的整数倍`;
+  else rel = `Δx = ${nHalf}λ = ${Math.round(nHalf * 2)} × λ/2，是半波长的奇数倍`;
+  let why;
+  if (mode === 'in') why = '两波源同相，波程差直接决定两列波到达 P 时的步调';
+  else if (mode === 'anti') why = '两波源反相，起步就差了半个周期，结论与同相时正好相反';
+  else {
+    rel = `保留正负号，PS₁ − PS₂ ≈ ${fmtNum(I.D)} cm`;
+    why = `S₂ 领先 ${fracPi(st.ph)}，到达 P 时相位差为 2π(PS₁ − PS₂)/λ + Δφ`;
+  }
+  const res = I.verdict === 'strong' ? `两分振动步调一致 → <b style="color:var(--cyan)">振动加强</b>，振幅 2A`
+    : I.verdict === 'weak' ? `两分振动步调相反 → <b style="color:var(--coral)">振动减弱</b>，振幅为 0（两列波振幅相等）`
+      : `两分振动既不同步也不反向 → 振幅 ${I.ampText}A，介于 0 与 2A 之间`;
+  $('#pExp').innerHTML = `${rel}；${why}。${res}。`;
+  if (I.verdict === 'strong') { pV.textContent = '振动加强点'; pV.className = 'pill strong'; $('#lawS').classList.add('hit'); }
+  else if (I.verdict === 'weak') { pV.textContent = '振动减弱点'; pV.className = 'pill weak'; $('#lawW').classList.add('hit'); }
+  else { pV.textContent = '一般点'; pV.className = 'pill'; }
+  if (cv.parentElement.classList.contains('compact')) $('#quick').innerHTML = `<span style="color:var(--cyan)">PS₁ = ${$('#kR1').textContent}</span>
+    <span style="color:var(--coral)">PS₂ = ${$('#kR2').textContent}</span>
+    <span>d = ${$('#oD').textContent}</span><span>${pV.textContent} · 振幅 ${$('#kAmp').textContent}</span>`;
+}
+
+function updatePrinciple() {
+  const L = lam(), d = dist(st.s1, st.s2), k = st.ph;
+  let m, fs, fw;
+  if (k % 24 === 0) { m = '同相波源'; fs = 'Δx = kλ　（波长的整数倍）'; fw = 'Δx = (2k + 1)·λ/2　（半波长的奇数倍）'; }
+  else if (k === 12) { m = '反相波源'; fs = 'Δx = (2k + 1)·λ/2　（半波长的奇数倍）'; fw = 'Δx = kλ　（波长的整数倍）'; }
+  else {
+    m = `相位差 ${fracPi(k)}`;
+    fs = 'PS₁ − PS₂ = (k − Δφ/2π)λ';
+    fw = 'PS₁ − PS₂ = (k + ½ − Δφ/2π)λ';
+  }
+  $('#mode').textContent = m; $('#fS').textContent = fs; $('#fW').textContent = fw;
+  const { S, W } = lineValues();
+  const inside = D => Math.abs(D) < d - 1e-9;
+  const nS = S.filter(inside).length, nW = W.filter(inside).length;
+  const rayS = S.some(D => !inside(D)), rayW = W.some(D => !inside(D));
+  const rayTxt = rayS ? '另外，两波源连线外侧的延长线上 Δx 恰好等于 d，也是<b>加强</b>的（数“条数”时一般不算它）' : rayW ? '另外，两波源连线外侧的延长线上 Δx 恰好等于 d，也是<b>减弱</b>的（数“条数”时一般不算它）' : '';
+  $('#facts').innerHTML = `
+    <li>当前 λ = <b>${L.toFixed(2)} cm</b>，d = <b>${d.toFixed(1)} cm ≈ ${(d / L).toFixed(2)}λ</b></li>
+    <li>平面内共有 <b>${nS}</b> 条加强线、<b>${nW}</b> 条减弱线（双曲线，中垂线若满足条件也算一条）。速算：数线段 S₁S₂ 上（不含波源）的加强点、减弱点个数</li>${rayTxt ? `<li>${rayTxt}</li>` : ''}
+    <li>连线 S₁S₂ 上相邻两个加强点（或减弱点）相距 <b>λ/2 = ${(L / 2).toFixed(2)} cm</b></li>
+    <li>中垂线上 Δx = 0：${k % 24 === 0 ? '同相时为<b>加强线</b>' : k === 12 ? '反相时为<b>减弱线</b>' : '此时既不是加强线也不是减弱线'}</li>`;
+}
+
+function syncControls() {
+  $('#sF').value = st.f; $('#sV').value = st.v; $('#sP').value = st.ph;
+  const d = dist(st.s1, st.s2); st.d = d;
+  $('#sD').value = Math.min(40, Math.max(3, d));
+  $('#oF').textContent = st.f.toFixed(1) + ' Hz';
+  $('#oV').textContent = st.v.toFixed(1) + ' cm/s';
+  $('#oL').textContent = lam().toFixed(2) + ' cm';
+  $('#oD').textContent = d.toFixed(1) + ' cm';
+  $('#oP').textContent = fracPi(st.ph);
+  document.querySelectorAll('[data-action]').forEach(b => {
+    const a = b.dataset.action;
+    if (a === 'play') b.textContent = st.play ? '暂停' : '播放';
+    if (a === 'in' || a === 'anti') {
+      const on = a === 'in' ? st.ph % 24 === 0 : st.ph === 12;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    }
+  });
+  $('#cLines').checked = st.lines; $('#cSnap').checked = st.snap;
+}
+
+function refresh() { dirty = true; paths = null; syncControls(); updateReadout(); updatePrinciple(); }
+
+$('#sF').addEventListener('input', e => { st.f = +e.target.value; refresh(); });
+$('#sV').addEventListener('input', e => { st.v = +e.target.value; refresh(); });
+$('#sP').addEventListener('input', e => { st.ph = +e.target.value; refresh(); });
+$('#sD').addEventListener('input', e => {
+  const d0 = dist(st.s1, st.s2), ux = (st.s2.x - st.s1.x) / d0, uy = (st.s2.y - st.s1.y) / d0;
+  placeSources({ x: (st.s1.x + st.s2.x) / 2, y: (st.s1.y + st.s2.y) / 2 }, ux, uy, +e.target.value);
+  refresh();
+});
+document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
+  switch (b.dataset.action) {
+    case 'in': st.ph = 0; refresh(); break;
+    case 'anti': st.ph = 12; refresh(); break;
+    case 'play': st.play = !st.play; syncControls(); break;
+    case 'reset': resetAll(); break;
+  }
+}));
+$('#cLines').addEventListener('change', e => { st.lines = e.target.checked; redraw = true; });
+$('#cSnap').addEventListener('change', e => { st.snap = e.target.checked; if (st.snap && st.P) { st.P = snapP(st.P); updateReadout(); } });
+
+/* ---- pointer interaction ---- */
+let drag = null, pointer = null;
+function toWorld(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale }; }
+function sourceAt(p) {
+  const a = dist(p, st.s1), b = dist(p, st.s2);
+  if (Math.min(a, b) * scale > 20 || dist(p, st.P) < Math.min(a, b)) return null;
+  return a <= b ? 's1' : 's2';
+}
+function movePoint(p) {
+  const q = clampPt(p);
+  if (drag === 'P') {
+    st.P = q;
+    updateReadout();
+    return;
+  }
+  const other = drag === 's1' ? st.s2 : st.s1, r = dist(q, other);
+  if (r < 1e-8) return;
+  const d = Math.max(3, Math.min(40, Math.round(r * 10) / 10));
+  const along = length => ({ x: other.x + (q.x - other.x) * length / r, y: other.y + (q.y - other.y) * length / r });
+  let next = along(d);
+  if (dist(next, clampPt(next)) > 1e-9) {
+    if (d <= 3) return;
+    next = along(d - 0.1);
+  }
+  st[drag] = next;
+  refresh();
+}
+cv.addEventListener('pointerdown', e => {
+  if (pointer !== null || e.button !== 0) return;
+  const p = toWorld(e);
+  pointer = e.pointerId;
+  drag = sourceAt(p) || 'P';
+  if (drag === 'P') movePoint(p);
+  cv.setPointerCapture(pointer);
+  cv.style.cursor = drag === 'P' ? 'crosshair' : 'grabbing';
+});
+cv.addEventListener('pointermove', e => {
+  const p = toWorld(e);
+  if (!drag) cv.style.cursor = sourceAt(p) ? 'grab' : 'crosshair';
+  else if (e.pointerId === pointer) movePoint(p);
+});
+function endDrag(e) {
+  if (e.pointerId !== pointer) return;
+  if (drag === 'P') {
+    if (e.type === 'pointerup') st.P = snapP(clampPt(toWorld(e)));
+    updateReadout();
+  }
+  pointer = drag = null;
+  cv.style.cursor = 'crosshair';
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('lostpointercapture', endDrag);
+
+/* ---- main loop ---- */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (currentView === 'lab' && cssW > 0) {
+    if (dpr !== (window.devicePixelRatio || 1)) layout();
+    if (st.play) st.t += dt;
+    if (st.play || redraw) {
+      drawField(); drawOverlay(); drawWave();
+      redraw = false;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', () => requestAnimationFrame(layout));
+const observer = new ResizeObserver(layout);
+observer.observe(cv); observer.observe(wv);
+layout();
+requestAnimationFrame(frame);
+
+/* =========================================================
+   Tab 2 : SVG helpers
+   ========================================================= */
+let uid = 0;
+const F = n => +(+n).toFixed(1);
+const sv = (w, h, inner, label = '题图') => `<svg class="qsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const tx = (x, y, s, c = 't', a = 'middle') => `<text x="${F(x)}" y="${F(y)}" class="${c}" text-anchor="${a}">${s}</text>`;
+const ln = (x1, y1, x2, y2, c = 'ln', ex = '') => `<line x1="${F(x1)}" y1="${F(y1)}" x2="${F(x2)}" y2="${F(y2)}" class="${c}" ${ex}/>`;
+const ci = (x, y, r, c) => `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" class="${c}"/>`;
+const pa = (d, c, ex = '') => `<path d="${d}" class="${c}" ${ex}/>`;
+const src = (x, y, lab, lx = 0, ly = 25) => ci(x, y, 10, 'srcring') + ci(x, y, 5, 'src') + tx(x + lx, y + ly, lab, 't b');
+const pt = (x, y, lab, dx = 9, dy = -7, a = 'start') => ci(x, y, 3.8, 'pt') + tx(x + dx, y + dy, lab, 't it', a);
+const arrow = (x1, y1, x2, y2, c = 'ax', m = 'ah') => ln(x1, y1, x2, y2, c, `marker-end="url(#${m})"`);
+function fnPath(fn, x0, x1, n = 180) {
+  let d = '';
+  for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; d += (i ? 'L' : 'M') + F(x) + ',' + F(fn(x)); }
+  return d;
+}
+function dimLab(x1, y1, x2, y2, s, off = 13) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  return tx(mx - dy / L * off, my + dx / L * off + 4, s, 't lab');
+}
+function isect(p1, p2, r1, r2, up = true) {
+  const dx = p2.x - p1.x, dy = p2.y - p1.y, d = Math.hypot(dx, dy);
+  const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+  const bx = p1.x + a * dx / d, by = p1.y + a * dy / d;
+  return up ? { x: bx + h * dy / d, y: by - h * dx / d } : { x: bx - h * dy / d, y: by + h * dx / d };
+}
+function pattern(s1, s2, L, R, W, H) {
+  const id = 'cp' + (++uid);
+  let g = `<defs><clipPath id="${id}"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="11"/></clipPath></defs><g clip-path="url(#${id})">`;
+  [s1, s2].forEach(s => {
+    for (let i = 1; i * L / 2 <= R; i++) g += ci(s.x, s.y, i * L / 2, i % 2 === 0 ? 'crest' : 'trough');
+  });
+  return g + '</g>';
+}
+function legendCT(x, y) {
+  return ln(x, y, x + 24, y, 'crest') + tx(x + 30, y + 4, '波峰', 't sm', 'start') +
+    ln(x + 70, y, x + 94, y, 'trough') + tx(x + 100, y + 4, '波谷', 't sm', 'start');
+}
+// y-t panel: o = {x, y (axis), w, h (half height), sy (px per unit), per (periods across w), curves:[{fn,c}], ticks:[[v,label]], xt:[[u,label]], ylab, title}
+function ytPanel(o) {
+  let s = '';
+  (o.ticks || []).forEach(([v, l]) => { s += ln(o.x, o.y - v * o.sy, o.x + o.w, o.y - v * o.sy, 'guide') + tx(o.x - 6, o.y - v * o.sy + 4, l, 't sm', 'end'); });
+  s += arrow(o.x - 4, o.y, o.x + o.w + 14, o.y);
+  s += arrow(o.x, o.y + o.h + 4, o.x, o.y - o.h - 8);
+  s += tx(o.x + o.w + 14, o.y + 22, o.xlab || 't', 't sm it', 'end');
+  s += tx(o.x + 7, o.y - o.h - 4, o.ylab || 'y', 't sm it', 'start');
+  (o.xt || []).forEach(([u, l]) => {
+    const X = o.x + u / o.per * o.w;
+    s += ln(X, o.y + 3, X, o.y + o.h - 8, 'guide') +
+      ln(X, o.y - 3, X, o.y + 3, 'ax') + tx(X, o.y + o.h + 14, l, 't sm tick');
+  });
+  (o.curves || []).forEach(cv => { s += pa(fnPath(X => o.y - cv.fn((X - o.x) / o.w * o.per) * o.sy, o.x, o.x + o.w), cv.c); });
+  if (o.title) s += tx(o.x + o.w / 2, o.y - o.h - 24, o.title, 't sm');
+  return s;
+}
+const sinP = (A, ph = 0, m = 1) => u => A * Math.sin(TAU * m * u + ph);
+function speaker(x, y, lab) {
+  return `<rect x="${x - 16}" y="${y - 9}" width="12" height="18" rx="2" class="spk"/><path d="M${x - 4},${y - 9} L${x + 8},${y - 18} L${x + 8},${y + 18} L${x - 4},${y + 9} z" class="spk"/>` +
+    tx(x - 2, y + 36, lab, 't b');
+}
+function vibArrow(x, y, up, c) { return arrow(x, y + (up ? 14 : -14), x, y + (up ? -14 : 14), c === 'c' ? 'lnc' : 'lnr', c === 'c' ? 'ahc' : 'ahr'); }
+
+/* =========================================================
+   Question bank (16 questions, each with its own SVG)
+   ans is always the index of the correct option in `opts`; options are shuffled on display.
+   ========================================================= */
+const questionBank = [
+{
+  id: 'q01', tag: '加强点 / 减弱点判断', lv: 1,
+  stem: '如图所示，S₁、S₂ 是振动情况完全相同的两个相干波源，实线表示某时刻的波峰，虚线表示波谷。关于图中 a、b、c 三点，下列说法正确的是（　）',
+  opts: ['a、b 两点振动加强，c 点振动减弱', 'a 点振动加强，b、c 两点振动减弱', 'a 点始终处于波峰位置', '再经过半个周期，a 点变为振动减弱点'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 260, s1 = { x: 170, y: 130 }, s2 = { x: 270, y: 130 }, L = 40;
+    const a = isect(s1, s2, 120, 80, true), b = isect(s1, s2, 60, 100, false), c = isect(s1, s2, 80, 100, true);
+    return sv(W, H, pattern(s1, s2, L, 260, W, H) + src(s1.x, s1.y, 'S₁', -6, 33) + src(s2.x, s2.y, 'S₂', 6, 33) +
+      pt(a.x, a.y, 'a', -4, 15, 'middle') + pt(b.x, b.y, 'b', 4, -8, 'middle') + pt(c.x, c.y, 'c', 2, 16, 'middle') +
+      `<rect class="key" x="10" y="224" width="154" height="28" rx="8"/>` + legendCT(20, 238), '双波源干涉图样');
+  },
+  steps: ['a 点是两列波的<b>波峰与波峰</b>相遇处，两分振动同向叠加 → 振动加强。',
+    'b 点是<b>波谷与波谷</b>相遇处，同样是同向叠加 → 也是振动加强点（“谷谷相遇也加强”是高频易错点）。',
+    'c 点是<b>波峰与波谷</b>相遇处，两分振动反向叠加 → 振动减弱。',
+    '加强点只是振幅最大，质点仍在平衡位置附近往复振动，不会“始终处于波峰”；稳定干涉中加强、减弱的位置固定不变，半个周期后 a 仍是加强点。'],
+  formula: '峰峰相遇、谷谷相遇 → 加强（A = A₁ + A₂）；峰谷相遇 → 减弱（A = |A₁ − A₂|）'
+},
+{
+  id: 'q02', tag: '波程差计算', lv: 1,
+  stem: 'S₁、S₂ 为两个振动步调完全一致（同相）的相干波源，所发出的波的波长 λ = 2 m。如图，空间中一点 P 到两波源的距离分别为 PS₁ = 7 m、PS₂ = 4 m，则 P 点（　）',
+  opts: ['是振动减弱点', '是振动加强点', '既不是加强点也不是减弱点', '条件不足，无法判断'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 260, s1 = { x: 100, y: 215 }, s2 = { x: 260, y: 215 }, P = isect(s1, s2, 224, 128, true);
+    return sv(W, H, ln(s1.x, s1.y, P.x, P.y, 'lnc') + ln(s2.x, s2.y, P.x, P.y, 'lnr') + ln(s1.x, s1.y, s2.x, s2.y, 'dash') +
+      dimLab(s1.x, s1.y, P.x, P.y, '7 m', -24) + dimLab(s2.x, s2.y, P.x, P.y, '4 m', 26) +
+      src(s1.x, s1.y, 'S₁') + src(s2.x, s2.y, 'S₂') + pt(P.x, P.y, 'P', 10, -8) +
+      tx(20, 30, 'λ = 2 m　两波源同相', 't sm', 'start'), '点 P 到两波源的距离');
+  },
+  steps: ['波程差 Δx = PS₁ − PS₂ = 7 m − 4 m = 3 m。',
+    'Δx / λ = 3 / 2 = 1.5，即 Δx = 3 × λ/2，是<b>半波长的奇数倍</b>。',
+    '两波源同相，半波长奇数倍对应两列波到达 P 时步调相反 → P 为振动减弱点。'],
+  formula: '同相波源：Δx = kλ 加强；Δx = (2k + 1)·λ/2 减弱（k = 0, 1, 2…）'
+},
+{
+  id: 'q03', tag: '同相 / 反相波源', lv: 2,
+  stem: '两个相干波源 S₁、S₂ 的振动步调恰好相反（起振方向相反，相位差为 π），所发出波的波长 λ = 4 cm。图中 Q 点到两波源的距离 QS₁ = 10 cm、QS₂ = 6 cm，则 Q 点（　）',
+  opts: ['是振动减弱点', '是振动加强点，因为波程差恰为一个波长', '振幅等于两列波振幅之和', '加强与减弱随时间交替出现'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 260, s1 = { x: 90, y: 215 }, s2 = { x: 300, y: 215 }, P = isect(s1, s2, 200, 120, true);
+    return sv(W, H, ln(s1.x, s1.y, P.x, P.y, 'lnc') + ln(s2.x, s2.y, P.x, P.y, 'lnr') + ln(s1.x, s1.y, s2.x, s2.y, 'dash') +
+      dimLab(s1.x, s1.y, P.x, P.y, '10 cm', -27) + dimLab(s2.x, s2.y, P.x, P.y, '6 cm', 28) +
+      src(s1.x, s1.y, 'S₁') + src(s2.x, s2.y, 'S₂') + pt(P.x, P.y, 'Q', 10, -8) +
+      vibArrow(45, 205, true, 'c') + tx(45, 240, '起振向上', 't sm') +
+      vibArrow(362, 205, false, 'r') + tx(362, 240, '起振向下', 't sm') +
+      tx(20, 30, 'λ = 4 cm　两波源反相', 't sm', 'start'), '反相波源与点 Q');
+  },
+  steps: ['波程差 Δx = QS₁ − QS₂ = 10 cm − 6 cm = 4 cm = λ。',
+    '若两波源同相，Δx = λ 会是加强点；但本题两波源<b>反相</b>，起步就差了半个周期。',
+    '相当于在波程差之外再多出半个波长的“错位”，结论与同相时正好相反：Δx = kλ 的点为振动减弱点。',
+    '因此 Q 为减弱点，振幅为 |A₁ − A₂|；稳定干涉中加强、减弱的位置不随时间改变。'],
+  formula: '反相波源：Δx = kλ 减弱；Δx = (2k + 1)·λ/2 加强'
+},
+{
+  id: 'q04', tag: '叠加振幅计算', lv: 1,
+  stem: '两列相干波在某区域相遇，它们单独传播时使质点振动的振幅分别为 A₁ = 3 cm、A₂ = 2 cm（图中画出了加强点与减弱点处两个分振动的图像）。则振动加强点和振动减弱点的振幅分别为（　）',
+  opts: ['5 cm，1 cm', '5 cm，0', '6 cm，1 cm', '5 cm，2.5 cm'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 280;
+    const tk = [[3, '3'], [2, '2'], [-2, '−2'], [-3, '−3']];
+    const p1 = ytPanel({ x: 40, y: 142, w: 154, h: 78, sy: 21, per: 1.5, ylab: 'y/cm', title: '加强点处的两个分振动', ticks: tk,
+      curves: [{ fn: sinP(3), c: 'w1' }, { fn: sinP(2), c: 'w2' }] });
+    const p2 = ytPanel({ x: 254, y: 142, w: 154, h: 78, sy: 21, per: 1.5, ylab: 'y/cm', title: '减弱点处的两个分振动', ticks: tk,
+      curves: [{ fn: sinP(3), c: 'w1' }, { fn: sinP(2, PI), c: 'w2' }] });
+    return sv(W, H, p1 + p2 + ln(40, 250, 64, 250, 'w1') + tx(72, 255, 'y₁（A₁ = 3 cm）', 't sm', 'start') +
+      ln(254, 250, 278, 250, 'w2') + tx(286, 255, 'y₂（A₂ = 2 cm）', 't sm', 'start'), '两个分振动的 y-t 图');
+  },
+  steps: ['加强点处两个分振动<b>同相</b>，任一时刻位移同向相加，合振幅 A = A₁ + A₂ = 3 cm + 2 cm = 5 cm。',
+    '减弱点处两个分振动<b>反相</b>，位移始终反向相加，合振幅 A = |A₁ − A₂| = 1 cm。',
+    '注意：只有 A₁ = A₂ 时减弱点才完全静止，本题减弱点仍以 1 cm 的振幅振动。'],
+  formula: 'A加强 = A₁ + A₂；A减弱 = |A₁ − A₂|'
+},
+{
+  id: 'q05', tag: '加强点的位移', lv: 2,
+  stem: '图为两列相干波叠加时某个振动加强点的振动图像。关于稳定的干涉图样，下列说法正确的是（　）',
+  opts: ['振动加强点的振幅最大，但位移随时间变化，某些时刻位移为零', '振动加强点的位移始终最大', '振动加强点与振动减弱点的位置会随时间交替变化', '振动减弱点的位移一定始终为零'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 234, o = { x: 48, y: 122, w: 360, h: 72, sy: 30, per: 2, ylab: 'y', ticks: [[2, '2A'], [-2, '−2A']], xt: [[0.5, 'T/2'], [1, 'T'], [1.5, '3T/2'], [2, '2T']],
+      curves: [{ fn: sinP(2), c: 'w3' }], title: '某振动加强点的振动图像' };
+    const xA = o.x + 0.25 / 2 * o.w, xB = o.x + 0.5 / 2 * o.w;
+    return sv(W, H, ytPanel(o) + ci(xA, o.y - 60, 4, 'pt') + tx(xA + 8, o.y - 66, '位移最大 2A', 't sm', 'start') +
+      ci(xB, o.y, 4, 'pt') + tx(xB + o.w / 8, o.y - 21, '此刻位移为 0', 't sm'), '加强点 y-t 图');
+  },
+  steps: ['“加强”指的是<b>振幅</b>最大（A₁ + A₂），质点仍在做简谐振动。',
+    '由图可见，加强点的位移在 −2A ~ 2A 之间周期性变化，t = T/2 等时刻位移为零，所以“位移始终最大”错误。',
+    '稳定干涉中，各点到两波源的波程差固定，加强、减弱的位置也就固定，不会交替。',
+    '减弱点振幅为 |A₁ − A₂|，只有两列波振幅相等时才静止，“一定始终为零”说法过于绝对。'],
+  formula: '加强点：振幅 A₁ + A₂ 不变，位移 y = (A₁ + A₂)·sin(ωt + φ) 随时间变化'
+},
+{
+  id: 'q06', tag: '连线上加强点计数', lv: 2,
+  stem: '如图，同相波源 S₁、S₂ 相距 d = 5 m，发出的波波长 λ = 2 m。在两波源的连线上（不含波源本身），振动加强点和振动减弱点的个数分别为（　）',
+  opts: ['5 个，4 个', '3 个，2 个', '5 个，6 个', '4 个，5 个'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 200, x0 = 60, x1 = 380, y = 120, k = (x1 - x0) / 5;
+    let s = ln(x0, y, x1, y, 'ln');
+    for (let i = 0; i <= 10; i++) { const X = x0 + i * k / 2; s += ln(X, y - (i % 2 ? 4 : 7), X, y + (i % 2 ? 4 : 7), 'ax'); if (i % 2 === 0) s += tx(X, y + 54, String(i / 2), 't sm'); }
+    s += tx(x1 + 32, y + 54, 'x/m', 't sm');
+    s += arrow(182, y - 50, x0 + 4, y - 50, 'ax') + arrow(258, y - 50, x1 - 4, y - 50, 'ax') + tx(220, y - 46, 'd = 5 m', 't lab');
+    s += ln(x0, y - 58, x0, y - 42, 'ax') + ln(x1, y - 58, x1, y - 42, 'ax');
+    s += src(x0, y, 'S₁', 0, 26) + src(x1, y, 'S₂', 0, 26);
+    s += tx(20, 28, 'λ = 2 m　两波源同相', 't sm', 'start');
+    return sv(W, H, s, '两波源连线');
+  },
+  steps: ['设连线上一点到 S₁ 的距离为 x，则到 S₂ 的距离为 5 − x，波程差 Δx = |x − (5 − x)| = |2x − 5|，取值范围 0 ≤ Δx < 5 m。',
+    '加强：Δx = kλ = 0、2 m、4 m → x = 2.5 m；1.5 m、3.5 m；0.5 m、4.5 m，共 <b>5 个</b>。',
+    '减弱：Δx = (2k + 1)·λ/2 = 1 m、3 m → x = 2 m、3 m；1 m、4 m，共 <b>4 个</b>。',
+    '验证：相邻加强点间距为 λ/2 = 1 m，从中点 2.5 m 向两侧每隔 1 m 一个，与上面结果一致。'],
+  formula: '连线上 Δx = |2x − d|（0 ≤ Δx < d）；相邻加强点间距 λ/2'
+},
+{
+  id: 'q07', tag: '反相波源 · 加强线条数', lv: 3,
+  stem: '振动步调相反的两个相干波源 S₁、S₂ 相距 3λ（λ 为波长），如图所示。下列说法正确的是（　）',
+  opts: ['中垂线是振动减弱线，平面内共有 6 条振动加强线', '中垂线是振动加强线，平面内共有 7 条振动加强线', '中垂线是振动减弱线，平面内共有 5 条振动加强线', '中垂线是振动加强线，平面内共有 6 条振动加强线'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 240, s1 = { x: 130, y: 150 }, s2 = { x: 310, y: 150 }, L = 60;
+    let s = ln(220, 22, 220, 82, 'dash') + ln(220, 118, 220, 228, 'dash') + tx(226, 34, '中垂线', 't sm', 'start') + ln(s1.x, s1.y, s2.x, s2.y, 'ln');
+    for (let i = 1; i < 3; i++) s += ln(s1.x + i * L, s1.y - 5, s1.x + i * L, s1.y + 5, 'ax');
+    s += arrow(205, 100, s1.x + 3, 100, 'ax') + arrow(235, 100, s2.x - 3, 100, 'ax') + tx(220, 104, '3λ', 't lab');
+    s += ln(s1.x, 92, s1.x, 108, 'ax') + ln(s2.x, 92, s2.x, 108, 'ax');
+    s += src(s1.x, s1.y, 'S₁') + src(s2.x, s2.y, 'S₂');
+    s += vibArrow(74, 150, true, 'c') + vibArrow(366, 150, false, 'r') + tx(74, 188, '向上起振', 't sm') + tx(366, 188, '向下起振', 't sm');
+    return sv(W, H, s, '相距 3λ 的反相波源');
+  },
+  steps: ['中垂线上各点 Δx = 0。两波源反相，Δx = 0 时两列波到达时步调相反 → 中垂线是<b>减弱线</b>。',
+    '反相时加强条件为 Δx = (2k + 1)·λ/2。除了两波源连线外侧的延长线（那里 Δx 恰好等于 3λ，是减弱线），平面内其他点都满足 |PS₁ − PS₂| < S₁S₂ = 3λ（三角形两边之差小于第三边）。',
+    '可取 Δx = 0.5λ、1.5λ、2.5λ，每个值对应中垂线两侧各一条双曲线 → 共 <b>6 条</b>加强线。',
+    '速算：每条加强线（双曲线）都与两波源之间的线段 S₁S₂ 恰好交于一个加强点，数这条线段上（不含波源）加强点的个数即可。'],
+  formula: '反相：Δx = (2k + 1)·λ/2 加强；条数由 |Δx| < d 决定'
+},
+{
+  id: 'q08', tag: '叠加原理 · 位移', lv: 1,
+  stem: '两列波在同一条绳上相遇。某时刻两列波单独传播时在 P 点引起的位移分别为 y₁ = +2 cm、y₂ = −3 cm（如图，向上为正）。此时 P 点的实际位移为（　）',
+  opts: ['−1 cm', '+5 cm', '+1 cm', '−5 cm'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 240, y0 = 120, sy = 18, xp = 220;
+    let s = arrow(30, y0, 420, y0) + tx(420, y0 + 18, 'x', 't sm it', 'end') + arrow(40, 220, 40, 22) + tx(48, 30, 'y/cm', 't sm', 'start');
+    s += pa(fnPath(x => y0 - 2 * sy * Math.cos(TAU * (x - xp) / 170), 50, 400), 'w1');
+    s += pa(fnPath(x => y0 + 3 * sy * Math.cos(TAU * (x - xp) / 230), 50, 400), 'w2');
+    s += ln(xp, 18, xp, 222, 'guide');
+    s += ci(xp, y0 - 2 * sy, 4.5, 'pt') + tx(xp - 10, y0 - 2 * sy - 26, 'y₁ = +2 cm', 't lab', 'end');
+    s += ci(xp, y0 + 3 * sy, 4.5, 'pt') + tx(xp + 10, y0 + 3 * sy + 24, 'y₂ = −3 cm', 't lab', 'start');
+    s += tx(xp - 8, y0 + 22, 'P', 't it', 'end');
+    s += ln(300, 22, 324, 22, 'w1') + tx(330, 26, '波 1 单独', 't sm', 'start') + ln(300, 46, 324, 46, 'w2') + tx(330, 50, '波 2 单独', 't sm', 'start');
+    return sv(W, H, s, '两列波在 P 点的位移');
+  },
+  steps: ['波的叠加原理：几列波相遇时，介质中某点的位移等于各列波单独传播时引起的位移的<b>矢量和</b>。',
+    '取向上为正：y = y₁ + y₂ = (+2 cm) + (−3 cm) = −1 cm。',
+    '负号表示 P 点此时位于平衡位置下方 1 cm 处。'],
+  formula: 'y = y₁ + y₂（位移的矢量和，注意正负）'
+},
+{
+  id: 'q09', tag: '脉冲波叠加', lv: 2,
+  stem: '如图，一条绳上有两列形状相同、振幅相同的脉冲波，左边一列向上凸、向右传播，右边一列向下凹、向左传播。当两列波恰好完全重叠时（　）',
+  opts: ['绳上各点位移均为零，但部分质点的速度不为零', '绳上各点位移均为零，速度也都为零', '两列波相互抵消后消失，不再继续传播', '两列波相遇后，各自的振幅都会减小'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 222, y0 = 110, A = 48;
+    const bump = (c, sgn) => x => (Math.abs(x - c) < 50 ? y0 - sgn * A * Math.cos(PI * (x - c) / 100) : y0);
+    let s = pa(fnPath(bump(130, 1), 20, 220, 120), 'rope') + pa(fnPath(bump(310, -1), 220, 420, 120), 'rope');
+    s += pa(fnPath(bump(130, 1), 80, 180, 80), 'w1') + pa(fnPath(bump(310, -1), 260, 360, 80), 'w2');
+    s += arrow(110, 38, 160, 38, 'lnc', 'ahc') + tx(135, 30, 'v', 't it');
+    s += arrow(330, 186, 280, 186, 'lnr', 'ahr') + tx(305, 204, 'v', 't it');
+    s += ln(20, y0 + 70, 420, y0 + 70, 'guide');
+    return sv(W, H, s, '相向传播的两列脉冲');
+  },
+  steps: ['完全重叠时，每一点的位移 y = y₁ + y₂，两列脉冲形状相同、方向相反，处处抵消 → 绳子瞬间呈一条直线。',
+    '但每列波仍在传播：向右传的凸脉冲，其后半部分质点向下运动；向左传的凹脉冲，其前沿（左半部分）质点也向下运动。两者速度同向叠加，不为零（右半部分同理向上；在两列脉冲重叠的这段绳子上，只有正中间一点速度为零）。',
+    '波的独立传播性：相遇后两列波仍保持原来的形状、振幅和传播方向继续传播，不会消失或减弱。'],
+  formula: '位移叠加：y = y₁ + y₂；速度也叠加：v质点 = v₁ + v₂'
+},
+{
+  id: 'q10', tag: '振动图像分析', lv: 2,
+  stem: '两个相干波源 S₁、S₂ 的振动图像如图所示（振幅均为 A），它们产生的两列波在同一介质中传播。P 点到两波源的距离相等，则（　）',
+  opts: ['P 点是振动减弱点，振幅为 0', 'P 点是振动加强点，振幅为 2A', 'P 点是振动加强点，振幅为 A', 'P 点的振幅在 0 ~ 2A 之间周期性变化'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 260, tk = [[1, 'A'], [-1, '−A']], xt = [[0.5, 'T/2'], [1, 'T'], [1.5, '3T/2'], [2, '2T']];
+    return sv(W, H, ytPanel({ x: 80, y: 68, w: 300, h: 40, sy: 30, per: 2, ylab: 'y', ticks: tk, xt, curves: [{ fn: sinP(1), c: 'w1' }] }) +
+      ytPanel({ x: 80, y: 190, w: 300, h: 40, sy: 30, per: 2, ylab: 'y', ticks: tk, xt, curves: [{ fn: sinP(-1), c: 'w2' }] }) +
+      tx(30, 72, 'S₁', 't b') + tx(30, 194, 'S₂', 't b'), '两个波源的振动图像');
+  },
+  steps: ['由图像，t = 0 时 S₁ 从平衡位置向上振动，S₂ 从平衡位置向下振动 → 两波源<b>反相</b>（相位差 π）。',
+    'P 到两波源距离相等，Δx = 0，两列波同时到达 P，在 P 处引起的两个分振动仍然反相。',
+    '反相叠加：A_P = |A − A| = 0，P 为振动减弱点（始终静止）。',
+    '稳定干涉中各点振幅恒定，不会周期性变化。'],
+  formula: '反相波源：Δx = 0（中垂线）→ 减弱，A = |A₁ − A₂|'
+},
+{
+  id: 'q11', tag: '加强点随时间的变化', lv: 2,
+  stem: '如图为两列振动情况相同、振幅均为 A 的相干波某时刻的干涉图样（实线为波峰，虚线为波谷），a 点此刻位于两列波的波峰相遇处。再经过 1/4 周期，a 点（　）',
+  opts: ['位于平衡位置，仍是振动加强点', '位于平衡位置，变为振动减弱点', '仍在波峰，位移为 2A', '位于波谷，位移为 −2A'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 260, s1 = { x: 160, y: 140 }, s2 = { x: 280, y: 140 }, L = 40;
+    const a = isect(s1, s2, 120, 80, true);
+    return sv(W, H, pattern(s1, s2, L, 260, W, H) + src(s1.x, s1.y, 'S₁', -6, 33) + src(s2.x, s2.y, 'S₂', 6, 33) + pt(a.x, a.y, 'a', 3, -8, 'middle') +
+      `<rect class="key" x="10" y="224" width="154" height="28" rx="8"/>` + legendCT(20, 238) +
+      `<rect class="key" x="300" y="12" width="128" height="30" rx="8"/>` + tx(364, 32, '振幅均为 A', 't sm'), '干涉图样中的 a 点');
+  },
+  steps: ['a 是峰峰相遇点，属于振动加强点，振幅为 2A；此刻位移为 +2A（最大）。',
+    'a 点以振幅 2A、周期 T 做简谐振动：从最大位移处经过 T/4 回到平衡位置，位移为 0。',
+    '“加强”指振幅大，与某一时刻位移的大小无关，所以 a 仍是加强点。',
+    '再过 T/4（共 T/2），a 点到达 −2A，即两列波的波谷在此相遇。'],
+  formula: '加强点 y = 2A·cos(2πt/T)，t = T/4 时 y = 0'
+},
+{
+  id: 'q12', tag: '坐标网格 · 波程差', lv: 3,
+  stem: '如图，在 xOy 平面内，两个同相波源分别位于 S₁(0, 0) 和 S₂(6 m, 0)，波长 λ = 2 m。关于 P(0, 8 m)、N(3 m, 4 m)、M(4.5 m, 0) 三点，下列判断正确的是（　）',
+  opts: ['P 点振动加强，M 点振动减弱', 'P 点振动减弱，N 点振动加强', 'M 点振动加强，N 点振动减弱', 'P、M 两点都振动加强'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 316, ox = 70, oy = 268, k = 28, X = x => ox + x * k, Y = y => oy - y * k;
+    let s = '';
+    for (let i = 0; i <= 10; i++) s += ln(X(i), Y(0), X(i), Y(8.6), 'grid');
+    for (let j = 0; j <= 8; j++) s += ln(X(0), Y(j), X(10), Y(j), 'grid');
+    s += arrow(X(0), Y(0), X(10.6), Y(0)) + arrow(X(0), Y(0), X(0), Y(9.3));
+    s += tx(X(10.6), Y(0) + 30, 'x/m', 't sm', 'end') + tx(X(0) - 12, 20, 'y/m', 't sm', 'end');
+    [2, 4, 6, 8].forEach(v => { s += tx(X(v), Y(0) + 30, v, 't sm') + tx(X(0) - 10, Y(v) + 4, v, 't sm', 'end'); });
+    s += tx(X(0) - 10, Y(0) + 30, 'O', 't sm it', 'end');
+    s += ln(X(0), Y(8), X(6), Y(0), 'guide') + ln(X(3), Y(4), X(0), Y(0), 'guide');
+    s += src(X(0), Y(0), 'S₁', -22, -12) + src(X(6), Y(0), 'S₂', 14, -12);
+    s += pt(X(0), Y(8), 'P', 9, -6) + pt(X(3), Y(4), 'N', 9, -6) + pt(X(4.5), Y(0), 'M', 0, -12, 'middle');
+    s += tx(W - 16, 28, 'λ = 2 m　同相', 't sm', 'end');
+    return sv(W, H, s, '坐标平面中的波源与各点');
+  },
+  steps: ['P：PS₁ = 8 m，PS₂ = √(6² + 8²) = 10 m，Δx = 2 m = λ → 同相时整数倍 → <b>加强</b>。',
+    'N：NS₁ = √(3² + 4²) = 5 m，NS₂ = √(3² + 4²) = 5 m，Δx = 0 → 位于中垂线上 → <b>加强</b>。',
+    'M：MS₁ = 4.5 m，MS₂ = 1.5 m，Δx = 3 m = 1.5λ = 3 × λ/2 → 半波长奇数倍 → <b>减弱</b>。',
+    '所以 P、N 加强，M 减弱。'],
+  formula: '先用勾股定理求距离，再算 Δx 与 λ 的倍数关系'
+},
+{
+  id: 'q13', tag: '连线上加强点间距', lv: 2,
+  stem: '如图，同相波源 S₁、S₂ 发出的两列波在两波源连线上相向传播，波长 λ = 4 m。在 S₁S₂ 连线上，相邻两个振动加强点之间的距离为（　）',
+  opts: ['2 m', '1 m', '4 m', '8 m'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 210, x0 = 50, x1 = 390, y = 120;
+    let s = ln(x0, y, x1, y, 'ln');
+    s += pa(fnPath(x => y - 28 - 12 * Math.sin(TAU * (x - x0) / 80), x0 + 10, 200), 'w1') + arrow(200, y - 62, 250, y - 62, 'lnc', 'ahc') + tx(225, y - 70, '波 1', 't sm');
+    s += pa(fnPath(x => y + 28 + 12 * Math.sin(TAU * (x - x1) / 80), 240, x1 - 10), 'w2') + arrow(240, y + 62, 190, y + 62, 'lnr', 'ahr') + tx(215, y + 80, '波 2', 't sm');
+    s += src(x0, y, 'S₁', -22, 5) + src(x1, y, 'S₂', 22, 5);
+    s += tx(20, 26, 'λ = 4 m　两波源同相', 't sm', 'start');
+    return sv(W, H, s, '连线上相向传播的两列波');
+  },
+  steps: ['取连线中点为原点，连线上一点偏离中点的距离为 s，则到两波源距离分别为 d/2 + s 和 d/2 − s，波程差 Δx = 2s。',
+    '相邻两个加强点的 Δx 相差一个波长 λ，即 2Δs = λ。',
+    '所以相邻加强点间距 Δs = λ/2 = 2 m（相邻减弱点间距同样为 λ/2）。'],
+  formula: '连线上：Δx = 2s，相邻加强点间距 = λ/2'
+},
+{
+  id: 'q14', tag: '声波干涉 · 求频率', lv: 3,
+  stem: '如图，两个由同一信号源驱动的扬声器 S₁、S₂ 同相发声。某同学在 P 点听到的声音明显变弱，且 P 点所在的减弱线是离中垂线最近的一条。已知 PS₁ = 6.0 m、PS₂ = 5.0 m，声速 v = 340 m/s，则该声波的频率为（　）',
+  opts: ['170 Hz', '85 Hz', '340 Hz', '680 Hz'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 290, s1 = { x: 110, y: 240 }, s2 = { x: 230, y: 240 }, P = isect(s1, s2, 180, 150, true);
+    const a = 15, b = Math.sqrt(60 * 60 - a * a), T = Math.asinh(225 / b);
+    let hp = '';
+    for (let i = 0; i <= 80; i++) { const t = T * i / 80; hp += (i ? 'L' : 'M') + F(170 + a * Math.cosh(t)) + ',' + F(240 - b * Math.sinh(t)); }
+    let s = ln(170, 14, 170, 252, 'dash') + tx(164, 28, '中垂线', 't sm', 'end');
+    s += `<path d="${hp}" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="7 5"/>` + tx(282, 32, '减弱线', 't sm go', 'start');
+    s += ln(s1.x, s1.y, P.x, P.y, 'lnc') + ln(s2.x, s2.y, P.x, P.y, 'lnr');
+    s += dimLab(s1.x, s1.y, P.x, P.y, '6.0 m', -36) + dimLab(s2.x, s2.y, P.x, P.y, '5.0 m', 34);
+    s += speaker(s1.x, s1.y, 'S₁') + speaker(s2.x, s2.y, 'S₂') + pt(P.x, P.y, 'P', 10, -6);
+    s += tx(W - 14, 260, 'v = 340 m/s', 't sm', 'end');
+    return sv(W, H, s, '两个扬声器与减弱点 P');
+  },
+  steps: ['两扬声器同相，减弱条件为 Δx = (2k + 1)·λ/2；离中垂线最近的减弱线对应 k = 0，即 Δx = λ/2。',
+    'Δx = PS₁ − PS₂ = 6.0 m − 5.0 m = 1.0 m，所以 λ = 2Δx = 2.0 m。',
+    'f = v / λ = 340 m/s ÷ 2.0 m = 170 Hz。'],
+  formula: '第 1 条减弱线：Δx = λ/2；f = v / λ'
+},
+{
+  id: 'q15', tag: '减弱点 · 振幅与路程', lv: 3,
+  stem: '两个同相波源 S₁、S₂ 发出的两列波波长 λ = 0.4 m，单独传到 P 点时引起的振幅分别为 A₁ = 5 cm、A₂ = 3 cm。已知 PS₁ = 2.2 m、PS₂ = 1.6 m，则 P 点在一个周期内通过的路程为（　）',
+  opts: ['8 cm', '0', '16 cm', '32 cm'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 270, s1 = { x: 110, y: 225 }, s2 = { x: 230, y: 225 }, P = isect(s1, s2, 220, 160, true);
+    let s = ln(s1.x, s1.y, P.x, P.y, 'lnc') + ln(s2.x, s2.y, P.x, P.y, 'lnr') + ln(s1.x, s1.y, s2.x, s2.y, 'dash');
+    s += dimLab(s1.x, s1.y, P.x, P.y, '2.2 m', -32) + dimLab(s2.x, s2.y, P.x, P.y, '1.6 m', 32);
+    s += src(s1.x, s1.y, 'S₁') + src(s2.x, s2.y, 'S₂') + pt(P.x, P.y, 'P', 10, -6);
+    s += tx(s1.x - 16, s1.y - 18, 'A₁ = 5 cm', 't sm cy', 'end') + tx(s2.x + 18, s2.y - 18, 'A₂ = 3 cm', 't sm co', 'start');
+    s += tx(20, 28, 'λ = 0.4 m　两波源同相', 't sm', 'start');
+    return sv(W, H, s, '振幅不等的两列波与 P 点');
+  },
+  steps: ['Δx = PS₁ − PS₂ = 2.2 m − 1.6 m = 0.6 m = 1.5λ = 3 × λ/2，同相波源 → P 为<b>减弱点</b>。',
+    '两列波振幅不等，减弱点并不静止：A_P = |A₁ − A₂| = 5 cm − 3 cm = 2 cm。',
+    '质点做简谐振动，一个周期内通过的路程为 4 倍振幅：s = 4A_P = 8 cm。',
+    '易错：误以为减弱点静止会选 0；误判为加强点会得到 4 × 8 cm = 32 cm。'],
+  formula: 'A减弱 = |A₁ − A₂|；一个周期路程 s = 4A'
+},
+{
+  id: 'q16', tag: '稳定干涉的条件', lv: 2,
+  stem: '甲、乙、丙三个波源的振动图像如图所示，它们发出的波在同一介质中传播。能与波源甲发出的波叠加形成稳定干涉图样的是（　）',
+  opts: ['只有乙', '只有丙', '乙和丙都能', '乙和丙都不能'],
+  ans: 0,
+  fig() {
+    const W = 440, H = 306, xt = [[1, 'T'], [2, '2T']];
+    const P = (y, fn, c) => ytPanel({ x: 70, y, w: 320, h: 32, sy: 13, per: 2, ylab: 'y', xt, curves: [{ fn, c }], ticks: [] });
+    return sv(W, H, P(55, sinP(2), 'w1') + P(152, u => Math.sin(TAU * (u - 0.25)), 'w2') + P(249, sinP(2, 0, 2), 'w3') +
+      tx(32, 59, '甲', 't b') + tx(32, 156, '乙', 't b') + tx(32, 253, '丙', 't b'), '甲乙丙三个波源的振动图像');
+  },
+  steps: ['形成稳定干涉的条件：两列波<b>频率相同</b>、<b>相位差恒定</b>、振动方向相同。',
+    '乙：周期与甲相同（频率相同），虽然振幅较小、图像比甲向右错开 T/4（相位落后 π/2），但这个相位差始终不变 → 能形成稳定干涉。',
+    '丙：周期为 T/2，频率是甲的 2 倍，相位差随时间变化，加强、减弱的位置不断改变 → 不能形成稳定干涉图样。',
+    '振幅是否相同不影响能否干涉，只影响减弱点是否完全静止。'],
+  formula: '稳定干涉条件：f₁ = f₂，Δφ 恒定，振动方向相同'
+}
+];
+
+/* =========================================================
+   Tab 2 : quiz engine
+   ========================================================= */
+const LS_KEY = 'wave-interference-quiz-v1';
+const store = {
+  warn() { $('#storageNote').textContent = ' 浏览器无法保存记录，本次进度仅在当前页面有效。'; },
+  load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(LS_KEY));
+      return Object.fromEntries(questionBank.filter(q => ['ok','redo'].includes(data?.[q.id])).map(q => [q.id, data[q.id]]));
+    } catch (e) { this.warn(); return {}; }
+  },
+  save(r) { try { localStorage.setItem(LS_KEY, JSON.stringify(r)); } catch (e) { this.warn(); } }
+};
+let rec = store.load();
+const LV = { 1: ['基础', 'l1'], 2: ['中档', 'l2'], 3: ['提高', 'l3'] };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function updateProgress() {
+  const ok = questionBank.filter(q => rec[q.id] === 'ok').length, re = questionBank.filter(q => rec[q.id] === 'redo').length;
+  $('#qOk').textContent = ok; $('#qAll').textContent = questionBank.length;
+  $('#sOk').textContent = ok; $('#sRe').textContent = re; $('#sNo').textContent = questionBank.length - ok - re;
+  $('#qBar').style.width = (ok / questionBank.length * 100) + '%';
+}
+
+function statusText(id) {
+  const s = rec[id];
+  return s === 'ok' ? ['已做对', 'ok'] : s === 'redo' ? ['待重做', 'redo'] : ['未做', ''];
+}
+
+function showDone() {
+  $('#qList').innerHTML = `<div class="card done"><h2>🎉 全部 ${questionBank.length} 题已攻克！</h2><p class="note">可以点击“重置全部做题记录”重新刷一遍，或者回到交互实验室复习原理。</p></div>`;
+  window.scrollTo(0, 0);
+}
+function drawSet() {
+  const pool = questionBank.filter(q => rec[q.id] !== 'ok');
+  const previous = new Set([...document.querySelectorAll('.q')].map(el => el.dataset.id));
+  const candidates = status => shuffle(pool.filter(q => rec[q.id] === status))
+    .sort((a,b) => Number(previous.has(a.id)) - Number(previous.has(b.id)));
+  const redo = candidates('redo'), fresh = candidates(undefined);
+  const pick = redo.concat(fresh).slice(0, 5);
+  const box = $('#qList');
+  updateProgress();
+  if (!pick.length) return showDone();
+  box.innerHTML = '';
+  pick.forEach((q, i) => box.appendChild(renderQ(q, i + 1)));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQ(q, no) {
+  const el = document.createElement('article');
+  el.className = 'card q';
+  el.dataset.id = q.id;
+  const order = shuffle([0, 1, 2, 3]);
+  const [st0, sc] = statusText(q.id);
+  const correctKey = 'ABCD'[order.indexOf(q.ans)];
+  el.innerHTML = `
+    <div class="q-h"><span class="qno">第 ${no} 题</span><span class="tag">${q.tag}</span><span class="lv ${LV[q.lv][1]}">${LV[q.lv][0]}</span><span class="qst ${sc}">${st0}</span></div>
+    <div class="qbody">
+      <div>
+        <div class="stem">${q.stem}</div>
+        <div class="opts">${order.map((o, k) => `<button class="opt" data-o="${o}"><span class="k">${'ABCD'[k]}</span><span>${q.opts[o]}</span></button>`).join('')}</div>
+        <div class="qact"><button class="btn primary sub" disabled>提交答案</button><button class="btn peek">查看解析</button><span class="fb"></span></div>
+      </div>
+      <div class="fig">${q.fig()}</div>
+    </div>
+    <div class="exp" hidden>
+      <div class="ans">正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div>
+      <h4>分步推导</h4><ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <div class="formula"><span>核心公式</span>${q.formula}</div>
+    </div>`;
+  let chosen = null, locked = false;
+  const opts = [...el.querySelectorAll('.opt')], sub = el.querySelector('.sub'), peek = el.querySelector('.peek'),
+    fb = el.querySelector('.fb'), exp = el.querySelector('.exp'), qst = el.querySelector('.qst');
+  const setStatus = s => { rec[q.id] = s; store.save(rec); const [t, c] = statusText(q.id); qst.textContent = t; qst.className = 'qst ' + c; updateProgress(); };
+  const lock = () => { locked = true; opts.forEach(b => { b.disabled = true; if (+b.dataset.o === q.ans) b.classList.add('right'); }); sub.disabled = true; };
+  opts.forEach(b => b.addEventListener('click', () => {
+    if (locked) return;
+    chosen = +b.dataset.o; opts.forEach(x => x.classList.toggle('sel', x === b)); sub.disabled = false;
+  }));
+  sub.addEventListener('click', () => {
+    if (locked || chosen === null) return;
+    const ok = chosen === q.ans;
+    lock();
+    if (!ok) opts.find(b => +b.dataset.o === chosen).classList.add('wrong');
+    opts.forEach(b => b.classList.remove('sel'));
+    setStatus(ok ? 'ok' : 'redo');
+    if (ok && questionBank.every(item => rec[item.id] === 'ok')) {
+      showDone();
+      $('#qList').append(el); // Keep the last answer and its explanation accessible.
+    }
+    fb.textContent = ok ? '✓ 回答正确！' : '✗ 回答错误，看看下面的推导，这道题已记为待重做';
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    if (!ok) { exp.hidden = false; peek.textContent = '收起解析'; }
+  });
+  peek.addEventListener('click', () => {
+    if (!locked) {
+      lock(); opts.forEach(b => b.classList.remove('sel')); setStatus('redo');
+      fb.textContent = '已查看解析，本题记为“待重做”'; fb.className = 'fb peek';
+    }
+    exp.hidden = !exp.hidden;
+    peek.textContent = exp.hidden ? '查看解析' : '收起解析';
+  });
+  return el;
+}
+
+$('#bNew').addEventListener('click', drawSet);
+$('#bClear').addEventListener('click', () => {
+  if (!confirm('确定要清空全部做题记录吗？清空后所有题目都会重新变为“未做”。')) return;
+  rec = {}; store.save(rec); drawSet();
+});
+drawSet();
+</script>
+</body>
+</html>
