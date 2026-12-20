@@ -166,6 +166,10 @@ input[type=range]{display:block;width:100%;accent-color:rgb(var(--k8));margin:0;
 .exp li{margin:4px 0}
 .ans{font-size:14.5px}
 .hint-h{margin-top:14px!important}
+.life{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(var(--k11),.07);border-left:3px solid var(--green);font-size:14.5px;line-height:1.85}
+.life span{display:block;color:var(--green);font-weight:700;font-size:13px;margin-bottom:2px}
+.life b{color:var(--text)}
+.hl:not([hidden]){animation:hintIn .35s ease}
 .hint-h small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
 .steps li.final{color:var(--text)}
 .steps li:not([hidden]){animation:hintIn .35s ease}
@@ -1542,9 +1546,28 @@ const EXTRA = {
   q16: { plain: '能不能形成稳定的干涉图样，关键看频率是否相同；振幅不一样、起步早晚不一样都没关系，只要步调差一直不变。',
     tip: '<b>数振动次数：</b>在同一段时间里数一数各自振动了几次。次数相同 → 频率相同 → 能干涉；次数不同 → 不能。在图中同一段时间里，数一数甲、乙、丙各振动了几次。' }
 };
+const LIFE = {
+"q01": "两个人帮你推秋千：两人<b>同时往前推</b>，秋千越荡越高；同时往后拉也一样，都是“劲儿往一处使”。要是<b>一个往前推、一个往后拉</b>，劲儿就互相抵消了。图中哪些点是“劲儿往一处使”？",
+"q02": "两个同学同时从前门、后门出发走到你座位，步子一样大、节奏一样。“左脚 + 右脚”走完一轮算一个波长。如果一个人比另一个<b>多走了半轮</b>，到你面前时就是一个左脚在前、一个右脚在前，步调正好反了。",
+"q03": "两个人起步时一个先迈左脚、一个先迈右脚（步调相反）。就算其中一人<b>多走了整整一轮</b>“左脚 + 右脚”，到终点时还是一左一右。多走整轮，不会改变“相反”这件事。",
+"q04": "拔河：一个人用 3 份力，一个人用 2 份力。两人往<b>同一边</b>拉，合起来几份？往<b>相反方向</b>拉，还剩几份？",
+"q05": "荡秋千荡得很高的人，并不是一直停在最高点，他照样会荡过最低点。“荡得高”说的是能到多高（振幅），“此刻在哪儿”（位移）是一直在变的。",
+"q06": "在两个放同一个音的音箱之间慢慢走，你会听到声音“响—轻—响—轻”交替出现，而且响的位置间隔是一样的。数一数这段路上能有几个“响点”。",
+"q07": "装音响时如果把一个音箱的正负极接反，两个音箱就“一推一拉”。站在两个音箱正中间，低音反而明显变弱。再想想：正中间的路程差是多少？",
+"q08": "坐电梯：先上 2 层，再下 3 层，你最后在出发点的上面还是下面？位移相加和这个一样，要带着方向（正负号）算。",
+"q09": "抓拍跳高运动员越过横杆的照片，照片里他像“停”在空中，其实他一直在动。两个脉冲重合那一瞬间也像一张照片：形状看起来是直的，但绳上的点还在动。",
+"q10": "两个力气一样大的人抬同一个箱子：一个往上抬，一个往下压，箱子会怎样？先从图上看出两个波源是不是“一个往上、一个往下”。",
+"q11": "荡秋千：从最高点松手，经过 1/4 个来回，秋千会荡到哪里？不管荡到哪儿，它还是那个“荡得很高”的秋千。",
+"q12": "从两个公交站走到同一家奶茶店，先量出两条路各有多长（走直角路线时可以用勾股定理），再看两条路相差几个“波长”。",
+"q13": "站在两个朋友连线的中间，向一边挪一步：离一个人近了一步，离另一个人远了一步。两人到你的距离差，一下子变了几步？",
+"q14": "在两个同时播放同一个音的音箱前横着走，从正中间出发，第一次觉得声音变轻的地方，两条路正好差了“半轮步子”，也就是半个波长。",
+"q15": "拔河两人分别用 5 份力和 3 份力反着拉，绳子会不会完全不动？另外，荡秋千一个来回：从中间荡到前面最高点、回到中间、荡到后面最高点、再回到中间，一共走了几段“振幅”那么远？",
+"q16": "两个人一起拍手：只要节奏一样快，哪怕一个比另一个晚半拍，也能一直保持“晚半拍”的配合；如果一个人拍得快一倍，就会一会儿对齐、一会儿错开，没法稳定配合。拍得响不响（振幅）没关系。"
+};
+const LESSON_LIFE = ["两个同学在蹦床的同一处一起往下踩，蹦床凹得比一个人踩时深得多。往池塘里同时扔两颗石子，两圈波纹交叉穿过之后，又各自继续往外扩散，谁也没把谁“撞坏”。", "下雨天看积水：两滴雨同时落在附近，两圈波纹交错的地方，有的点水面跳得特别厉害，有的点几乎不动，而且这些位置不会乱变。", "两个同学同时从教室前门、后门出发走到你的座位，步子一样大、节奏一样。到你面前时两人是不是“同一只脚在前”，只取决于两人的路程差了几步。", "在体育馆里，两边的音箱放同一个音，你沿着看台走，会听到声音“响—轻—响—轻”交替出现，响的地方和轻的地方是固定的。", "装音响时如果把一个音箱的正负极接反，它的振膜就和另一个“一推一拉”。站在两个音箱正中间，低音反而明显变弱。", "荡秋千荡得很高的人，并不是一直停在最高点，他照样会经过最低点。“振动加强”说的也是“荡得高”，不是“一直在最高处”。", "坐地铁、坐飞机时戴上降噪耳机，轰隆声一下子小了很多，这正是“干涉”在帮你。"];
 const HINTS = { q01: 2, q02: 2, q03: 2, q04: 1, q05: 2, q06: 1, q07: 2, q08: 1, q09: 1, q10: 2, q11: 1, q12: 2, q13: 2, q14: 2, q15: 2, q16: 2};
 questionBank.forEach(q => Object.assign(q, EXTRA[q.id] || {}));
-questionBank.forEach(q => { q.hints = Math.min(HINTS[q.id] ?? q.steps.length - 1, q.steps.length - 1); });
+questionBank.forEach(q => { q.life = LIFE[q.id]; q.hints = Math.min(HINTS[q.id] ?? q.steps.length - 1, q.steps.length - 1); });
 
 /* =========================================================
    课程讲解（图文，7 小节）
@@ -1650,7 +1673,7 @@ const LESSON = [
   body.innerHTML = `<div class="lesson-nav">${LESSON.map((l, i) => `<button data-i="${i}">${i + 1}. ${l.t}</button>`).join('')}</div>` +
     LESSON.map((l, i) => `<details class="sec" id="sec${i}" ${i === 0 ? 'open' : ''}>
       <summary><span class="no">${i + 1}</span>${l.t}<span class="sub">${l.sub}</span></summary>
-      <div class="sec-body"><div>${l.html}${l.btn ? `<button class="btn try" data-act="${l.btn[0]}">${l.btn[1]}</button>` : ''}</div><div class="fig">${l.fig()}</div></div>
+      <div class="sec-body"><div><div class="life"><span>🏠 生活里见过吗？</span>${LESSON_LIFE[i] || ''}</div>${l.html}${l.btn ? `<button class="btn try" data-act="${l.btn[0]}">${l.btn[1]}</button>` : ''}</div><div class="fig">${l.fig()}</div></div>
     </details>`).join('');
   body.querySelectorAll('.lesson-nav button').forEach(b => b.addEventListener('click', () => {
     const d = $('#sec' + b.dataset.i); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1889,37 +1912,50 @@ function renderQ(q, no) {
       <div>
         <div class="stem">${q.stem}</div>
         <div class="opts">${order.map((o, k) => `<button class="opt" data-o="${o}"><span class="k">${'ABCD'[k]}</span><span>${q.opts[o]}</span></button>`).join('')}</div>
-        <div class="qact"><button class="btn primary sub" disabled>提交答案</button><button class="btn peek">查看解析</button><span class="fb"></span></div>
+        <div class="qact"><button class="btn primary sub" disabled>提交答案</button><button class="btn peek">没思路？给点提示</button><span class="fb"></span></div>
       </div>
       <div class="fig">${q.fig()}</div>
     </div>
     <div class="exp" hidden>
-      ${q.plain ? `<div class="plain"><span>一句话看懂</span>${q.plain}</div>` : ''}
-      <div class="formula"><span>核心公式</span>${q.formula}</div>
-      ${q.tip ? `<details class="tip"><summary>💡 解题技巧</summary><div class="tip-c">${q.tip}</div></details>` : ''}
-      <h4 class="hint-h">分步提示 <small>卡住了就点一步，能自己想出来就别点</small></h4>
+      <div class="hl life" hidden><span>🏠 提示 1 · 生活联想</span>${q.life || q.plain}</div>
+      <div class="hl plain" hidden><span>提示 2 · 一句话看懂</span>${q.plain}</div>
+      <div class="hl hl3" hidden><div class="formula"><span>提示 3 · 核心公式</span>${q.formula}</div>
+        ${q.tip ? `<details class="tip" open><summary>💡 解题技巧</summary><div class="tip-c">${q.tip}</div></details>` : ''}</div>
+      <h4 class="hint-h" hidden>推导</h4>
       <ol class="steps">${q.steps.map((s, i) => `<li class="${i < q.hints ? 'hint' : 'final'}" hidden>${s}</li>`).join('')}</ol>
       <button class="btn nexthint"></button>
       <div class="ansbox"><span class="ans-hint">想好了可以重新选择作答；实在想不出来，再看答案。</span><button class="btn showans">👁 查看正确答案和完整推导</button><div class="ans" hidden>正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div></div>
     </div>`;
-  let chosen = null, locked = false, peeked = false;
+  let chosen = null, locked = false, peeked = false, wrongs = 0;
   const opts = [...el.querySelectorAll('.opt')], sub = el.querySelector('.sub'), peek = el.querySelector('.peek'),
     fb = el.querySelector('.fb'), exp = el.querySelector('.exp'), qst = el.querySelector('.qst'),
     showAns = el.querySelector('.showans'), ansEl = el.querySelector('.ans'), ansHint = el.querySelector('.ans-hint'),
     stepLis = [...el.querySelectorAll('.steps li')], nextHint = el.querySelector('.nexthint'), hintH = el.querySelector('.hint-h');
-  let shown = 0;
-  const syncHint = () => {
-    const left = q.hints - shown;
-    nextHint.hidden = left <= 0 || !ansEl.hidden;
-    nextHint.textContent = shown ? `💡 再给一步提示（还剩 ${left} 步）` : `💡 给我一步提示（共 ${q.hints} 步）`;
-    if (left <= 0 && ansEl.hidden) ansHint.textContent = '提示都给完了，最后一步自己推一推；想好了重新作答，或者查看答案。';
+  // 提示层级：生活联想 → 一句话看懂 → 公式与技巧 → 推导第 1 步 → 第 2 步 …（结论那步和答案一起给）
+  const levels = [el.querySelector('.hl.life'), el.querySelector('.hl.plain'), el.querySelector('.hl3'), ...stepLis.slice(0, q.hints)];
+  let level = 0;
+  const showLevel = n => {
+    level = Math.min(Math.max(level, n), levels.length);
+    levels.forEach((x, i) => { if (i < level) x.hidden = false; });
+    hintH.hidden = level <= 3;
+    syncHint();
   };
-  nextHint.addEventListener('click', () => { if (shown < q.hints) { stepLis[shown].hidden = false; shown++; } syncHint(); });
+  const syncHint = () => {
+    const left = levels.length - level;
+    nextHint.hidden = level === 0 || left <= 0 || !ansEl.hidden;
+    nextHint.textContent = `💡 还是没思路？再给一点提示（还剩 ${left} 条）`;
+    if (ansEl.hidden) ansHint.textContent = left <= 0 ? '提示都给完了，最后一步自己推一推；想好了重新作答，或者查看答案。' : '想好了就重新选择作答；实在想不出来，再看答案。';
+  };
+  nextHint.addEventListener('click', () => showLevel(level + 1));
   syncHint();
   const setStatus = s => { rec[q.id] = s; store.save(rec); const [t, c] = statusText(q.id); qst.textContent = t; qst.className = 'qst ' + c; updateProgress(); };
-  const openExp = () => { exp.hidden = false; peek.textContent = '收起解析'; };
-  const revealAns = () => { ansEl.hidden = false; showAns.hidden = true; ansHint.hidden = true; stepLis.forEach(li => li.hidden = false); shown = q.hints; nextHint.hidden = true; hintH.firstChild.textContent = '完整推导 '; hintH.querySelector('small').hidden = true; };
-  const lock = () => { locked = true; opts.forEach(b => { b.disabled = true; if (+b.dataset.o === q.ans) b.classList.add('right'); }); sub.disabled = true; };
+  const openExp = () => { exp.hidden = false; if (locked) peek.textContent = '收起解析'; };
+  const revealAns = () => {
+    ansEl.hidden = false; showAns.hidden = true; ansHint.hidden = true;
+    levels.forEach(x => x.hidden = false); stepLis.forEach(li => li.hidden = false); level = levels.length;
+    nextHint.hidden = true; hintH.hidden = false; hintH.textContent = '完整推导';
+  };
+  const lock = () => { locked = true; opts.forEach(b => { b.disabled = true; if (+b.dataset.o === q.ans) b.classList.add('right'); }); sub.disabled = true; peek.textContent = exp.hidden ? '查看解析' : '收起解析'; };
   opts.forEach(b => b.addEventListener('click', () => {
     if (locked || b.disabled) return;
     chosen = +b.dataset.o; opts.forEach(x => x.classList.toggle('sel', x === b)); sub.disabled = false;
@@ -1934,7 +1970,7 @@ function renderQ(q, no) {
       const allDone = first && questionBank.every(item => rec[item.id] === 'ok');
       if (allDone) { showDone(); $('#qList').append(el); }
       if (first) { streak++; fb.innerHTML = `✓ ${PRAISE[Math.random() * PRAISE.length | 0]}` + (streak >= 2 ? `<span class="streak">🔥 连续加强 ×${streak}</span>` : ''); }
-      else fb.innerHTML = '✓ 改对了！看懂解析再做对也很棒。本题仍记为“待重做”，下次再独立做一遍';
+      else fb.innerHTML = '✓ 改对了！借着提示想明白也很棒。本题仍记为“待重做”，下次再独立做一遍';
       const right = opts.find(b => +b.dataset.o === q.ans);
       right.classList.add('pop'); el.classList.remove('win'); void el.offsetWidth; el.classList.add('win');
       if (first) { const bar = $('#qBar'); bar.classList.remove('shine'); void bar.offsetWidth; bar.classList.add('shine'); }
@@ -1944,18 +1980,18 @@ function renderQ(q, no) {
       const bad = opts.find(b => +b.dataset.o === chosen);
       bad.classList.add('wrong'); bad.disabled = true;
       chosen = null; sub.disabled = true; sub.textContent = '重新提交';
-      peeked = true; streak = 0; setStatus('redo');
+      wrongs++; peeked = true; streak = 0; setStatus('redo');
       FX.wrong(bad);
-      fb.textContent = '✗ 这个选项不对。先看下面的解析，想明白了可以再选一次';
+      openExp(); showLevel(wrongs);
+      fb.textContent = wrongs === 1 ? '✗ 不对哦。先别急，看看下面的生活联想，再选一次' : '✗ 还不对。又多给了你一条提示，再想想';
       fb.className = 'fb bad';
-      openExp(); const tp = el.querySelector('.tip'); if (tp) tp.open = true;
-      if (opts.filter(b => !b.disabled).length <= 1) { lock(); revealAns(); fb.textContent = '✗ 错误选项都试过了，正确答案已在下方显示，对照解析再理解一遍'; }
+      if (opts.filter(b => !b.disabled).length <= 1) { lock(); revealAns(); fb.textContent = '✗ 错误选项都试过了，正确答案已在下方显示，对照推导再理解一遍'; }
     }
   });
   peek.addEventListener('click', () => {
-    if (!locked && !peeked) {
-      peeked = true; streak = 0; setStatus('redo');
-      fb.textContent = '已查看解析，看完仍可作答；本题记为“待重做”'; fb.className = 'fb peek';
+    if (!locked) {
+      if (!peeked) { peeked = true; streak = 0; setStatus('redo'); fb.textContent = '用了提示，本题记为“待重做”；看完仍可作答'; fb.className = 'fb peek'; }
+      openExp(); showLevel(level + 1); return;
     }
     if (exp.hidden) openExp(); else { exp.hidden = true; peek.textContent = '查看解析'; }
   });
