@@ -36,7 +36,7 @@ button,summary,.sw,input[type=range],footer a{min-height:40px;scroll-margin-bloc
 .tab:hover{color:var(--text)}
 .tab.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
 main{max-width:1420px;margin:auto;padding:20px 24px 64px}
-.view[hidden]{display:none!important}
+[hidden]{display:none!important}
 .card{background:linear-gradient(180deg,rgba(var(--k16),.025),rgba(var(--k16),0) 40%),var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 32px rgba(var(--k17),.28)}
 .pad{padding:16px 18px}
 summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
@@ -163,7 +163,10 @@ input[type=range]{display:block;width:100%;accent-color:rgb(var(--k8));margin:0;
 .exp h4{margin:0 0 6px;font-size:14px;color:rgb(var(--k19))}
 .exp ol{margin:0;padding-left:22px}
 .exp li{margin:4px 0}
-.ans{font-size:14px;margin-bottom:8px}
+.ans{font-size:14.5px}
+.ansbox{margin-top:12px;padding:10px 12px;border:1px dashed var(--line2);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ans-hint{color:var(--muted);font-size:13px;flex:1;min-width:200px}
+.ansbox .ans:not([hidden]){flex:1}
 .ans b{color:var(--green)}
 .formula{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(var(--k8),.06);border:1px solid rgba(var(--k8),.2);font-size:14px}
 .plain{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(var(--k16),.035);border-left:3px solid var(--gold);font-size:14.5px;line-height:1.8}
@@ -1882,55 +1885,62 @@ function renderQ(q, no) {
       <div class="fig">${q.fig()}</div>
     </div>
     <div class="exp" hidden>
-      <div class="ans">正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div>
       ${q.plain ? `<div class="plain"><span>一句话看懂</span>${q.plain}</div>` : ''}
       <h4>分步推导</h4><ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <div class="formula"><span>核心公式</span>${q.formula}</div>
       ${q.tip ? `<details class="tip"><summary>💡 解题技巧</summary><div class="tip-c">${q.tip}</div></details>` : ''}
+      <div class="ansbox"><span class="ans-hint">先根据上面的解析自己再想一想，想好了可以重新选择作答。</span><button class="btn showans">👁 查看正确答案</button><div class="ans" hidden>正确答案：<b>${correctKey}</b>　${q.opts[q.ans]}</div></div>
     </div>`;
-  let chosen = null, locked = false;
+  let chosen = null, locked = false, peeked = false;
   const opts = [...el.querySelectorAll('.opt')], sub = el.querySelector('.sub'), peek = el.querySelector('.peek'),
-    fb = el.querySelector('.fb'), exp = el.querySelector('.exp'), qst = el.querySelector('.qst');
+    fb = el.querySelector('.fb'), exp = el.querySelector('.exp'), qst = el.querySelector('.qst'),
+    showAns = el.querySelector('.showans'), ansEl = el.querySelector('.ans'), ansHint = el.querySelector('.ans-hint');
   const setStatus = s => { rec[q.id] = s; store.save(rec); const [t, c] = statusText(q.id); qst.textContent = t; qst.className = 'qst ' + c; updateProgress(); };
+  const openExp = () => { exp.hidden = false; peek.textContent = '收起解析'; };
+  const revealAns = () => { ansEl.hidden = false; showAns.hidden = true; ansHint.hidden = true; };
   const lock = () => { locked = true; opts.forEach(b => { b.disabled = true; if (+b.dataset.o === q.ans) b.classList.add('right'); }); sub.disabled = true; };
   opts.forEach(b => b.addEventListener('click', () => {
-    if (locked) return;
+    if (locked || b.disabled) return;
     chosen = +b.dataset.o; opts.forEach(x => x.classList.toggle('sel', x === b)); sub.disabled = false;
   }));
   sub.addEventListener('click', () => {
     if (locked || chosen === null) return;
-    const ok = chosen === q.ans;
-    lock();
-    if (!ok) opts.find(b => +b.dataset.o === chosen).classList.add('wrong');
+    const ok = chosen === q.ans, first = !peeked;
     opts.forEach(b => b.classList.remove('sel'));
-    setStatus(ok ? 'ok' : 'redo');
-    const allDone = ok && questionBank.every(item => rec[item.id] === 'ok');
-    if (allDone) {
-      showDone();
-      $('#qList').append(el); // Keep the last answer and its explanation accessible.
-    }
     if (ok) {
-      streak++;
-      fb.innerHTML = `✓ ${PRAISE[Math.random() * PRAISE.length | 0]}` + (streak >= 2 ? `<span class="streak">🔥 连续加强 ×${streak}</span>` : '');
+      lock(); revealAns();
+      if (first) setStatus('ok');
+      const allDone = first && questionBank.every(item => rec[item.id] === 'ok');
+      if (allDone) { showDone(); $('#qList').append(el); }
+      if (first) { streak++; fb.innerHTML = `✓ ${PRAISE[Math.random() * PRAISE.length | 0]}` + (streak >= 2 ? `<span class="streak">🔥 连续加强 ×${streak}</span>` : ''); }
+      else fb.innerHTML = '✓ 改对了！看懂解析再做对也很棒。本题仍记为“待重做”，下次再独立做一遍';
       const right = opts.find(b => +b.dataset.o === q.ans);
       right.classList.add('pop'); el.classList.remove('win'); void el.offsetWidth; el.classList.add('win');
-      const bar = $('#qBar'); bar.classList.remove('shine'); void bar.offsetWidth; bar.classList.add('shine');
+      if (first) { const bar = $('#qBar'); bar.classList.remove('shine'); void bar.offsetWidth; bar.classList.add('shine'); }
       if (allDone) FX.finale(); else FX.correct(right);
+      fb.className = 'fb ok';
     } else {
-      streak = 0;
-      FX.wrong(opts.find(b => +b.dataset.o === chosen));
-      fb.textContent = '✗ 回答错误，看看下面的推导，这道题已记为待重做';
+      const bad = opts.find(b => +b.dataset.o === chosen);
+      bad.classList.add('wrong'); bad.disabled = true;
+      chosen = null; sub.disabled = true; sub.textContent = '重新提交';
+      peeked = true; streak = 0; setStatus('redo');
+      FX.wrong(bad);
+      fb.textContent = '✗ 这个选项不对。先看下面的解析，想明白了可以再选一次';
+      fb.className = 'fb bad';
+      openExp(); const tp = el.querySelector('.tip'); if (tp) tp.open = true;
+      if (opts.filter(b => !b.disabled).length <= 1) { lock(); revealAns(); fb.textContent = '✗ 错误选项都试过了，正确答案已在下方显示，对照解析再理解一遍'; }
     }
-    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-    if (!ok) { exp.hidden = false; peek.textContent = '收起解析'; const tp = el.querySelector('.tip'); if (tp) tp.open = true; }
   });
   peek.addEventListener('click', () => {
-    if (!locked) {
-      lock(); opts.forEach(b => b.classList.remove('sel')); setStatus('redo'); streak = 0;
-      fb.textContent = '已查看解析，本题记为“待重做”'; fb.className = 'fb peek';
+    if (!locked && !peeked) {
+      peeked = true; streak = 0; setStatus('redo');
+      fb.textContent = '已查看解析，看完仍可作答；本题记为“待重做”'; fb.className = 'fb peek';
     }
-    exp.hidden = !exp.hidden;
-    peek.textContent = exp.hidden ? '查看解析' : '收起解析';
+    if (exp.hidden) openExp(); else { exp.hidden = true; peek.textContent = '查看解析'; }
+  });
+  showAns.addEventListener('click', () => {
+    revealAns();
+    if (!locked) { lock(); opts.forEach(b => b.classList.remove('sel')); if (!peeked) { peeked = true; streak = 0; setStatus('redo'); } fb.textContent = '已查看正确答案，本题记为“待重做”，下次再独立做一遍'; fb.className = 'fb peek'; }
   });
   return el;
 }
